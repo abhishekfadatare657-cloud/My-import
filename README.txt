@@ -18,3 +18,13 @@
 7. Wait for GitHub Pages deployment, then refresh the app and close/reopen it.
 
 Never upload your backup, private videos or private photos to a public GitHub repository. This is a PWA, not an APK.
+
+## Performer profile update
+- Tap any performer card (including locked profiles) to open its detail page.
+- Add/change/remove a face photo; the same saved portrait is used in the Guess the Performer quiz.
+- Attach existing Videos-library entries, and add separate GIF and image attachments.
+- Delete one profile or select multiple profiles and delete them together.
+- Profile images and attachments are saved locally in this browser and included in JSON backups.
+- Video attachments link to existing Videos entries; they do not duplicate large video files.
+- For accurate face portraits, use Find face photo online and save a suitable non-explicit image, then upload it. Automatic image matching is not guaranteed.
+- Keep photos under 2 MB and GIFs/images under 1.5 MB to reduce storage problems.
