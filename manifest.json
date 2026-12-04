@@ -1,0 +1,17 @@
+{
+  "name": "My Private Library",
+  "short_name": "Private Library",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10111a",
+  "theme_color": "#10111a",
+  "description": "Private offline-first personal video catalog",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

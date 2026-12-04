@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10111a">
+<meta name="description" content="Private offline-first personal video library">
+<link rel="manifest" href="manifest.json">
+<title>My Private Library</title>
+<style>
+:root{color-scheme:dark;--bg:#10111a;--panel:#191b28;--panel2:#232638;--text:#f4f4fa;--muted:#a6a9ba;--accent:#a78bfa;--line:#303448}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#10111aee;backdrop-filter:blur(12px);padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:19px;margin:8px 0 14px}.muted,.hint{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 12px;background:var(--bg);position:sticky;top:72px;z-index:4}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:22px;padding:9px 13px}
+nav button.active,.primary{background:var(--accent);color:#171322;border-color:var(--accent);font-weight:700}
+main{padding:12px 14px 90px;max-width:900px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:linear-gradient(145deg,#25283a,#171a27);border:1px solid var(--line);padding:16px;border-radius:15px;min-height:110px}.tile b{display:block;font-size:17px;margin-top:8px}
+input,select,textarea{width:100%;background:#10121c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;margin:5px 0 12px;font:inherit}
+label{font-size:13px;color:var(--muted)}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--panel2);color:var(--text);font:inherit}
+button:disabled{opacity:.45}.primary{border:0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:13px;margin:9px 0;align-items:center}
+.thumb{width:86px;height:70px;object-fit:cover;background:#292d40;border-radius:9px;flex-shrink:0}.card strong{display:block}.card small{color:var(--muted)}
+.tag{display:inline-block;background:#302b48;color:#d9ccff;border-radius:20px;padding:4px 8px;font-size:11px;margin:3px 3px 0 0}
+.hidden{display:none!important}.choice{width:100%;text-align:left;margin:5px 0}.choice.correct{border-color:#4ade80;background:#153522}.choice.wrong{border-color:#fb7185;background:#401d29}
+.progress{height:7px;background:#303448;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent)}
+footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:9px;background:#10111aee;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>MY PRIVATE LIBRARY</h1><div class="muted">Personal media catalog · stored on this device</div></header>
+<nav id="nav">
+<button class="active" data-page="home">Home</button><button data-page="videos">Videos</button><button data-page="performers">Performers</button><button data-page="studios">Studios</button><button data-page="scenes">Best Scenes</button><button data-page="favorites">Favorites</button><button data-page="games">Games</button><button data-page="settings">Backup</button>
+</nav>
+<main>
+<section id="home" class="page">
+ <div class="panel"><h2>Your library</h2><div class="grid">
+  <div class="tile">🎞️<b id="videoCount">0 Videos</b><span class="muted">Catalog entries</span></div>
+  <div class="tile">⭐<b id="favCount">0 Favorites</b><span class="muted">Saved items</span></div>
+  <div class="tile">👤<b id="performerCount">0 Performers</b><span class="muted">Your labels</span></div>
+  <div class="tile">🏢<b id="studioCount">0 Studios</b><span class="muted">Production names</span></div>
+ </div></div>
+ <div class="panel"><h2>Quick search</h2><input id="globalSearch" placeholder="Search title, performer, studio or tag"><div id="homeResults"></div></div>
+ <p class="hint">This app catalogs media you add yourself. It does not identify people automatically or download videos.</p>
+</section>
+<section id="videos" class="page hidden">
+ <div class="row"><h2>Videos</h2><button class="primary" id="addVideoBtn">＋ Add video</button></div>
+ <input id="videoSearch" placeholder="Search your library">
+ <div id="videoList"></div>
+ <div id="videoForm" class="panel hidden"><h2>Add / edit video</h2>
+  <label>Video title</label><input id="vTitle" placeholder="Enter title">
+  <label>Performer names (comma separated)</label><input id="vPerformers" placeholder="Names you enter">
+  <label>Production / studio</label><input id="vStudio" placeholder="e.g. studio name">
+  <label>Tags (comma separated)</label><input id="vTags" placeholder="favorite, watched, scene">
+  <label>Local video file (optional)</label><input id="vFile" type="file" accept="video/*">
+  <label>Thumbnail image (optional)</label><input id="vImage" type="file" accept="image/*">
+  <div class="row"><button class="primary" id="saveVideo">Save entry</button><button id="cancelVideo">Cancel</button></div>
+  <p class="hint">Large video files may exceed your browser's storage quota. Keep your original files backed up.</p>
+ </div>
+</section>
+<section id="performers" class="page hidden"><h2>Performers</h2><div class="panel"><label>Add performer name</label><div class="row"><input id="pName" placeholder="Performer name"><button class="primary" id="addPerformer">Add</button></div><label>Optional quiz photo</label><input id="pPhoto" type="file" accept="image/*"><div class="hint">Use photos you have permission to use. Names and quiz answers are entered manually.</div></div><div id="performerList"></div></section>
+<section id="studios" class="page hidden"><h2>Production studios</h2><div class="panel"><label>Add studio / channel name</label><div class="row"><input id="sName" placeholder="Studio name"><button class="primary" id="addStudio">Add</button></div></div><div id="studioList"></div></section>
+<section id="scenes" class="page hidden"><h2>Best Scenes</h2><p class="hint">Bookmark a timestamp and personal rating for a video.</p><div class="panel"><label>Video</label><select id="sceneVideo"></select><label>Timestamp (e.g. 00:12:30)</label><input id="sceneTime" placeholder="00:00:00"><label>Personal note</label><input id="sceneNote" placeholder="Optional note"><button class="primary" id="addScene">Save scene bookmark</button></div><div id="sceneList"></div></section>
+<section id="favorites" class="page hidden"><h2>Favorite videos</h2><div id="favoriteList"></div></section>
+<section id="games" class="page hidden"><h2>Games & entertainment</h2>
+ <div class="grid"><div class="tile">🧠<b>Guess the Performer</b><span class="muted">Four-option quiz using your manually added performer photos.</span><button id="startQuiz" style="margin-top:12px;width:100%">Play quiz</button></div>
+ <div class="tile">✂️<b>Style Makeover</b><span class="muted">A non-explicit character styling game.</span><button id="startMakeover" style="margin-top:12px;width:100%">Play makeover</button></div></div>
+ <div id="quizArea" class="panel hidden"></div><div id="makeoverArea" class="panel hidden"></div>
+ <div class="panel"><b>Game score</b><p id="gameScore">0 points</p><span class="hint">Scores are saved on this device.</span></div>
+</section>
+<section id="settings" class="page hidden"><h2>Backup & settings</h2><div class="panel"><p>Export your catalog as a JSON backup. This includes catalog details and saved performer photos/thumbnails, but not the full video files.</p><button class="primary" id="exportBtn">Export backup</button><label style="display:block;margin-top:15px">Restore a JSON backup</label><input id="importFile" type="file" accept="application/json"><button id="importBtn">Restore backup</button></div><div class="panel"><b>Privacy</b><p class="hint">Catalog data stays in this browser's local storage. If you clear browser data or uninstall/reset the browser, export a backup first. Avoid shared devices.</p><button id="clearBtn">Delete all app data</button></div></section>
+</main><footer>MY PRIVATE LIBRARY · Personal use · Offline-ready after installation</footer>
+<script>
+const $=id=>document.getElementById(id);
+const DBKEY='mpl_catalog_v1';
+let db={videos:[],performers:[],studios:[],scenes:[],score:0}, editing=null, pendingPerformerPhoto=null;
+function load(){try{db={...db,...JSON.parse(localStorage.getItem(DBKEY)||'{}')}}catch(e){}}
+function save(){localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function dataURL(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+function page(name){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==name));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));if(name==='scenes')fillSceneSelect()}
+$('nav').addEventListener('click',e=>{if(e.target.dataset.page)page(e.target.dataset.page)});
+function videoCard(v){return `<div class="card"><img class="thumb" src="${v.image||''}" onerror="this.style.visibility='hidden'"><div style="flex:1;min-width:0"><strong>${esc(v.title)}</strong><small>${esc(v.performers||'No performer')} · ${esc(v.studio||'No studio')}</small><div>${(v.tags||'').split(',').filter(Boolean).map(t=>`<span class="tag">${esc(t.trim())}</span>`).join('')}</div><div class="row" style="margin-top:7px"><button onclick="toggleFav('${v.id}')">${v.favorite?'★ Favorited':'☆ Favorite'}</button><button onclick="playVideo('${v.id}')">▶ Play</button><button onclick="editVideo('${v.id}')">Edit</button><button onclick="deleteVideo('${v.id}')">Delete</button></div></div></div>`}
+function renderVideos(){const q=$('videoSearch').value.toLowerCase();$('videoList').innerHTML=db.videos.filter(v=>(v.title+' '+v.performers+' '+v.studio+' '+v.tags).toLowerCase().includes(q)).map(videoCard).join('')||'<p class="muted">No videos yet. Add your first catalog entry.</p>'}
+function renderAll(){ $('videoCount').textContent=db.videos.length+' Videos';$('favCount').textContent=db.videos.filter(v=>v.favorite).length+' Favorites';$('performerCount').textContent=db.performers.length+' Performers';$('studioCount').textContent=db.studios.length+' Studios';$('gameScore').textContent=db.score+' points';renderVideos();$('performerList').innerHTML=db.performers.map(p=>`<div class="card">${p.photo?`<img class="thumb" src="${p.photo}">`:'<div class="thumb"></div>'}<div style="flex:1"><b>${esc(p.name)}</b><div class="hint">Quiz photo ${p.photo?'added':'not added'}</div><button onclick="deletePerformer('${p.id}')">Delete</button></div></div>`).join('')||'<p class="muted">No performers added.</p>';$('studioList').innerHTML=db.studios.map(s=>`<div class="card"><b style="flex:1">${esc(s.name)}</b><button onclick="deleteStudio('${s.id}')">Delete</button></div>`).join('')||'<p class="muted">No studios added.</p>';$('favoriteList').innerHTML=db.videos.filter(v=>v.favorite).map(videoCard).join('')||'<p class="muted">No favorites yet.</p>';$('sceneList').innerHTML=db.scenes.map(s=>`<div class="card"><div style="flex:1"><b>${esc(db.videos.find(v=>v.id===s.videoId)?.title||'Video removed')}</b><small>${esc(s.time)} · ${esc(s.note)}</small></div><button onclick="deleteScene('${s.id}')">Delete</button></div>`).join('')||'<p class="muted">No bookmarks yet.</p>';$('homeResults').innerHTML=db.videos.slice(0,5).map(videoCard).join('')}
+function clearForm(){editing=null;['vTitle','vPerformers','vStudio','vTags','vFile','vImage'].forEach(x=>$(x).value='');$('videoForm').classList.add('hidden')}
+$('addVideoBtn').onclick=()=>{$('videoForm').classList.remove('hidden');editing=null};
+$('cancelVideo').onclick=clearForm;
+$('saveVideo').onclick=async()=>{const v={id:editing||id(),title:$('vTitle').value.trim(),performers:$('vPerformers').value.trim(),studio:$('vStudio').value.trim(),tags:$('vTags').value.trim(),favorite:false};if(!v.title){alert('Please enter a title.');return}const old=db.videos.find(x=>x.id===editing);if(old){v.favorite=old.favorite;v.file=old.file;v.image=old.image}const f=$('vFile').files[0],im=$('vImage').files[0];try{if(f){if(f.size>80*1024*1024&&!confirm('This file is larger than 80 MB. Browser storage may fail. Continue?'))return;v.file=await dataURL(f);v.fileName=f.name}if(im)v.image=await dataURL(im);db.videos=db.videos.filter(x=>x.id!==v.id);db.videos.unshift(v);save();clearForm()}catch(e){alert('Could not save file. Browser storage may be full. Try adding metadata without embedding the video file.')}}
+window.editVideo=idv=>{const v=db.videos.find(x=>x.id===idv);if(!v)return;editing=idv;$('videoForm').classList.remove('hidden');$('vTitle').value=v.title;$('vPerformers').value=v.performers;$('vStudio').value=v.studio;$('vTags').value=v.tags;window.scrollTo(0,0)}
+window.deleteVideo=idv=>{if(confirm('Delete this catalog entry?')){db.videos=db.videos.filter(v=>v.id!==idv);db.scenes=db.scenes.filter(s=>s.videoId!==idv);save()}}
+window.toggleFav=idv=>{const v=db.videos.find(v=>v.id===idv);v.favorite=!v.favorite;save()}
+window.playVideo=idv=>{const v=db.videos.find(v=>v.id===idv);if(!v?.file){alert('No video file was added to this entry. Edit it and select a local video file.');return}const w=window.open('','_blank');if(w)w.document.write(`<video controls autoplay style="width:100%;height:100%;background:#000" src="${v.file}"></video>`)}
+$('videoSearch').oninput=renderVideos;$('globalSearch').oninput=()=>{const q=$('globalSearch').value.toLowerCase();$('homeResults').innerHTML=db.videos.filter(v=>(v.title+' '+v.performers+' '+v.studio+' '+v.tags).toLowerCase().includes(q)).map(videoCard).join('')||'<p class="muted">No matches.</p>'}
+$('addPerformer').onclick=async()=>{const name=$('pName').value.trim();if(!name)return;let photo=null;const f=$('pPhoto').files[0];if(f)photo=await dataURL(f);db.performers.push({id:id(),name,photo});$('pName').value='';$('pPhoto').value='';save()}
+window.deletePerformer=i=>{if(confirm('Delete performer?')){db.performers=db.performers.filter(p=>p.id!==i);save()}}
+$('addStudio').onclick=()=>{const name=$('sName').value.trim();if(name){db.studios.push({id:id(),name});$('sName').value='';save()}}
+window.deleteStudio=i=>{db.studios=db.studios.filter(s=>s.id!==i);save()}
+function fillSceneSelect(){$('sceneVideo').innerHTML=db.videos.map(v=>`<option value="${v.id}">${esc(v.title)}</option>`).join('')}
+$('addScene').onclick=()=>{if(!$('sceneVideo').value){alert('Add a video first.');return}db.scenes.push({id:id(),videoId:$('sceneVideo').value,time:$('sceneTime').value,note:$('sceneNote').value});$('sceneTime').value='';$('sceneNote').value='';save()}
+window.deleteScene=i=>{db.scenes=db.scenes.filter(s=>s.id!==i);save()}
+$('startQuiz').onclick=()=>{const eligible=db.performers.filter(p=>p.photo);const area=$('quizArea');$('makeoverArea').classList.add('hidden');area.classList.remove('hidden');if(eligible.length<4){area.innerHTML='<b>Not enough quiz entries yet</b><p class="hint">Add at least four performer records with photos in the Performers section. Then come back to play.</p>';return}const answer=eligible[Math.floor(Math.random()*eligible.length)],opts=[answer,...eligible.filter(p=>p.id!==answer.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);area.innerHTML=`<h3>Who is this performer?</h3><img src="${answer.photo}" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#090a10"><div>${opts.map(p=>`<button class="choice" data-answer="${p.id}">${esc(p.name)}</button>`).join('')}</div><p id="quizFeedback" class="hint"></p>`;area.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{area.querySelectorAll('button').forEach(x=>x.disabled=true);if(b.dataset.answer===answer.id){b.classList.add('correct');$('quizFeedback').textContent='Correct! +10 points';db.score+=10}else{b.classList.add('wrong');$('quizFeedback').textContent='Not quite. Correct answer: '+answer.name}save()})}
+$('startMakeover').onclick=()=>{$('quizArea').classList.add('hidden');const a=$('makeoverArea');a.classList.remove('hidden');a.innerHTML='<h3>Virtual Style Makeover</h3><p class="hint">Style a fictional adult avatar with non-explicit fashion and grooming choices.</p><div style="font-size:64px;text-align:center;padding:18px">🧑‍🎤</div><label>Hairstyle</label><select id="hair"><option>Classic</option><option>Modern fade</option><option>Long waves</option><option>Curly</option></select><label>Outfit</label><select id="outfit"><option>Casual</option><option>Elegant</option><option>Sporty</option><option>Party style</option></select><label>Accessories</label><select id="accessory"><option>None</option><option>Sunglasses</option><option>Necklace</option><option>Hat</option></select><button class="primary" id="styleDone">Complete makeover (+5)</button><p id="styleResult" class="hint"></p>';a.querySelector('#styleDone').onclick=()=>{db.score+=5;save();$('styleResult').textContent='Style saved! +5 points.'}}
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-private-library-backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('importBtn').onclick=async()=>{const f=$('importFile').files[0];if(!f)return alert('Choose a backup file.');try{const x=JSON.parse(await f.text());if(!Array.isArray(x.videos)||!Array.isArray(x.performers))throw Error();db=x;save();alert('Backup restored.')}catch(e){alert('Invalid backup file.')}}
+$('clearBtn').onclick=()=>{if(confirm('Permanently delete all catalog data from this browser?')){localStorage.removeItem(DBKEY);db={videos:[],performers:[],studios:[],scenes:[],score:0};save()}}
+load();renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
