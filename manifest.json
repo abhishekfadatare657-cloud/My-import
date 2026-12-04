@@ -1,6 +1,6 @@
 {
-  "name": "My Private Library",
-  "short_name": "Private Library",
+  "name": "My-import",
+  "short_name": "My-import",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#10111a",

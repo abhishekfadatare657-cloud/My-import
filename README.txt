@@ -1,22 +1,20 @@
-# My Private Library — starter PWA
+# My-import — upgraded personal library PWA
 
-## What's included
-- Local catalog for videos, performer labels, studio labels, tags, favorites and scene bookmarks.
-- Four-option performer quiz using photos you add and label yourself.
-- Non-explicit fictional-avatar style makeover mini-game.
-- JSON backup and restore.
-- PWA manifest and service worker for install/offline shell.
+## What's new
+- Keeps your existing catalog, favorites, studios, bookmarks, makeover game and JSON backup.
+- Adds 50 free performer profile entries and 50 locked entries.
+- Every 5 correct quiz answers unlocks one more locked profile (up to 50).
+- Quiz moves to the next question after an answer and finishes the round automatically.
+- Score, correct-answer count, unlocked profiles and added profile photos are saved in this browser.
+- Neutral portrait placeholders are included. No nude images are included; add only lawful, non-explicit photos you have permission to use.
 
-## Install on Android
-1. Upload these files to a GitHub repository.
-2. In repository Settings → Pages, deploy the main branch / root folder.
-3. Open the published HTTPS URL in Chrome on Android.
-4. Chrome menu (⋮) → Install app or Add to Home screen.
+## Update your GitHub Pages app
+1. Export a JSON backup from your current app first.
+2. Keep your existing GitHub repository; do not delete it.
+3. Extract this ZIP on your phone.
+4. Open your GitHub repository in Chrome → **Add file → Upload files**.
+5. Upload the files inside the `My-import-main` folder (not the outer folder), replacing same-named files.
+6. Scroll down and tap **Commit changes**.
+7. Wait for GitHub Pages deployment, then refresh the app and close/reopen it.
 
-## Important limitations
-- This is a starter PWA, not a signed APK.
-- Catalog data is stored in browser localStorage. Export backups regularly.
-- The optional video-file embedding uses browser storage and may hit device/browser quotas, especially for large videos. For large libraries, store the videos in a phone folder and use a future version with file-picker references.
-- Performer quiz images and answer labels are added manually; there is no face recognition.
-- The app does not download content or upload your videos.
-- Use only lawful content you have the right to possess and use, and only images you have permission to use.
+Never upload your backup, private videos or private photos to a public GitHub repository. This is a PWA, not an APK.
