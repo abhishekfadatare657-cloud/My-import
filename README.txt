@@ -36,4 +36,15 @@ Never upload your backup, private videos or private photos to a public GitHub re
 
 V3 Google Images shortcut
 -------------------------
-Open a performer profile and tap "Search Google Images". The app opens Google Images with that performer's name plus "xxx hot pic". To add a result, open it in Google Images, long-press the image and choose Download image, return to the app, then choose the downloaded file under Change profile photo. Android/browser security does not allow a website to directly take an image from a separate Google tab and save it into the app without the user's download/upload action. Use only images you have the right to use.
+Open a performer profile and tap "Search Google Images". The app navigates to Google Images in the same window with that performer's name plus "xxx hot pic" (use the browser Back button to return). To add a result, copy the image if the browser offers Copy image, return to the app, open the performer profile, tap the Paste area, then long-press and choose Paste. If Android does not provide image paste, use the file picker. Android/browser security does not allow a website to directly take an image from a separate Google tab and save it into the app without the user's download/upload action. Use only images you have the right to use.
+
+
+V7 home-screen compatibility update:
+- Google Images navigation stays in the same window (no popup window).
+- Paste pic attempts clipboard image read only from the direct button tap, then offers manual long-press Paste fallback.
+- Paste events can accept image data, image HTML, or a copied image URL.
+- Service worker uses network-first navigation and forces update checks to avoid stale home-screen app code.
+- Existing localStorage catalog key mpl_catalog_v1 is unchanged.
+
+
+V8 update: larger performer cards with full-image fit, a dedicated full-screen performer detail view, and per-performer Google GIF search plus Paste GIF support. Existing localStorage key mpl_catalog_v1 is unchanged.
