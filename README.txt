@@ -74,3 +74,6 @@ FILE MANAGER UPGRADE v1
 - Other browsers use a multi-select fallback; those files may need to be selected again after the page is closed.
 - Android system share sheet is used to pass a selected video to compatible apps when supported. A PWA cannot guarantee a dedicated Android ACTION_VIEW player chooser; that requires a native Android companion.
 - Removing a catalog entry never deletes the original phone file.
+
+
+Playback update: tapping Play opens the selected video in a new Chrome tab with Chrome video controls. The app does not call the Android share sheet or app chooser.

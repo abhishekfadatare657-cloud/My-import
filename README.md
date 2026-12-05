@@ -16,3 +16,6 @@ The PIN lock is an app-level screen lock, not encryption. It helps prevent casua
 5. Close/reopen the installed shortcut and refresh.
 
 The existing `mpl_catalog_v1` catalog key and existing app data structure are retained. The new preferences and PIN hash use separate keys. Private videos/photos and backup files must not be uploaded to a public repository. This is a PWA update, not an APK.
+
+
+Playback update: tapping Play opens the selected video in a new Chrome tab with Chrome video controls. The app does not call the Android share sheet or app chooser.

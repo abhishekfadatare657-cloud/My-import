@@ -148,9 +148,8 @@ body.soft-motion .page{animation-duration:.08s}
  <div class="row" style="margin-top:10px"><button id="miLockNow">Lock now</button><button id="miTogglePrivate">Toggle private view</button></div>
  <p class="hint">Biometric unlock is not exposed reliably to a GitHub Pages PWA. Your Android browser may offer biometrics through its own device security, but this app cannot enumerate or guarantee it.</p>
 </div>
-<div class="panel" id="miPlayerSettings"><h3>Video playback</h3>
- <p class="hint">Tap Play to start the video immediately inside MY IMPORT. No player chooser or share popup will appear.</p>
- <button class="primary" id="miSavePlayer">Use instant playback</button>
+<div class="panel" id="miPlayerSettings"><h3>Chrome video playback</h3>
+ <p class="hint">Tap Play to open the selected video in a new Chrome tab using Chrome’s video controls. MY IMPORT will not open the Android share sheet or app chooser.</p>
 </div>
 </section>
 </main><footer>MY PRIVATE LIBRARY · Personal use · Offline-ready after installation</footer>
@@ -358,7 +357,7 @@ function miApplyPrefs(){const a=miAccentMap[miPrefs.accent]||miAccentMap.pink;do
 function miFillSettings(){const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};set('miAccent',miPrefs.accent);set('miCardSize',miPrefs.cardSize);set('miGridCols',miPrefs.gridCols);set('miMotion',miPrefs.motion);set('miPlayerMode',miPrefs.player);set('miAutoLock',String(miSecurity.autoLock));for(const [id,k] of [['miShowHero','showHero'],['miShowStats','showStats'],['miShowQuick','showQuick'],['miShowRecent','showRecent']])document.getElementById(id).checked=!!miPrefs[k];document.getElementById('miPrivateMode').checked=!!miSecurity.privateMode}
 miFillSettings();miApplyPrefs();
 document.getElementById('miSaveAppearance').onclick=()=>{miPrefs.accent=document.getElementById('miAccent').value;miPrefs.cardSize=document.getElementById('miCardSize').value;miPrefs.gridCols=document.getElementById('miGridCols').value;miPrefs.motion=document.getElementById('miMotion').value;for(const [id,k] of [['miShowHero','showHero'],['miShowStats','showStats'],['miShowQuick','showQuick'],['miShowRecent','showRecent']])miPrefs[k]=document.getElementById(id).checked;miSavePrefs();miApplyPrefs();alert('Appearance saved.')};
-document.getElementById('miSavePlayer').onclick=()=>{miPrefs.player='builtin';miSavePrefs();alert('Instant playback is enabled.')};
+
 document.getElementById('miPrivateMode').onchange=e=>{miSecurity.privateMode=e.target.checked;miSaveSecurity();miApplyPrefs()};document.getElementById('miTogglePrivate').onclick=()=>{miSecurity.privateMode=!miSecurity.privateMode;miSaveSecurity();miFillSettings();miApplyPrefs()};
 async function miHashPin(pin){if(!crypto?.subtle)throw new Error('Secure PIN storage requires HTTPS.');const bytes=new TextEncoder().encode('MYIMPORT|'+pin);const digest=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('')}
 document.getElementById('miSetPin').onclick=async()=>{const p=document.getElementById('miPinNew').value,c=document.getElementById('miPinConfirm').value;if(!/^\d{4,8}$/.test(p))return alert('PIN must contain 4 to 8 digits.');if(p!==c)return alert('PINs do not match.');try{miSecurity.pinHash=await miHashPin(p);miSaveSecurity();document.getElementById('miPinNew').value='';document.getElementById('miPinConfirm').value='';alert('PIN lock enabled.')}catch(e){alert(e.message||'Could not save PIN.')}};
@@ -370,12 +369,14 @@ async function miUnlock(){const p=document.getElementById('miUnlockPin').value;t
 document.getElementById('miUnlockButton').onclick=miUnlock;document.getElementById('miUnlockPin').addEventListener('keydown',e=>{if(e.key==='Enter')miUnlock()});
 let miLastActivity=Date.now();function miTouch(){miLastActivity=Date.now()}['pointerdown','touchstart','keydown','scroll'].forEach(ev=>document.addEventListener(ev,miTouch,{passive:true}));document.addEventListener('visibilitychange',()=>{if(document.hidden&&miSecurity.pinHash)miLock()});setInterval(()=>{if(miSecurity.pinHash&&miSecurity.autoLock>0&&!miLockScreen.classList.contains('open')&&Date.now()-miLastActivity>miSecurity.autoLock*60000)miLock()},10000);
 if(miSecurity.pinHash)miLock();
-// A PWA cannot enumerate installed Android apps. It can invoke the Android share sheet
-// with a real File, or keep playback inside the app, and remember that routing preference.
-const miPlayer=document.createElement('div');miPlayer.id='miVideoPlayer';miPlayer.innerHTML='<div class="row" style="flex:0 0 auto"><b id="miVideoTitle">Playing video</b><button id="miVideoClose">✕ Close</button></div><video id="miVideoElement" controls playsinline autoplay></video>';document.body.appendChild(miPlayer);let miObjectUrl='';document.getElementById('miVideoClose').onclick=()=>{const v=document.getElementById('miVideoElement');v.pause();v.removeAttribute('src');v.load();miPlayer.classList.remove('open');if(miObjectUrl){URL.revokeObjectURL(miObjectUrl);miObjectUrl=''}};
-function miDataUrlToFile(data,name){const m=String(data).match(/^data:([^;,]+)?(;base64)?,(.*)$/s);if(!m)throw new Error('The saved video is not in a shareable data format.');const mime=m[1]||'video/mp4';const raw=m[2]?atob(m[3]):decodeURIComponent(m[3]);const arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return new File([arr],name||'my-import-video.mp4',{type:mime})}
-async function miPlayVideo(idv){const v=db.videos.find(x=>x.id===idv);if(!v?.file){alert('No video file was added to this entry. Edit it and select a local video file.');return}if(miPrefs.player==='android'){try{const file=miDataUrlToFile(v.file,v.fileName||((v.title||'video')+'.mp4'));if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:v.title||'MY IMPORT video'});return}alert('Android file sharing is not available in this browser. Opening the built-in player instead.')}catch(e){if(e?.name==='AbortError')return;alert('Could not hand this video to Android. Opening the built-in player instead.')}}
- if(miObjectUrl)URL.revokeObjectURL(miObjectUrl);const file=miDataUrlToFile(v.file,v.fileName||'my-import-video.mp4');miObjectUrl=URL.createObjectURL(file);document.getElementById('miVideoTitle').textContent=v.title||'Playing video';const player=document.getElementById('miVideoElement');player.src=miObjectUrl;miPlayer.classList.add('open');player.play().catch(()=>{});
+// Open videos directly in a new Chrome tab. Never invoke navigator.share(),
+// so Android's share sheet / app chooser is not displayed.
+function miDataUrlToFile(data,name){const m=String(data).match(/^data:([^;,]+)?(;base64)?,(.*)$/s);if(!m)throw new Error('The saved video is not in a playable data format.');const mime=m[1]||'video/mp4';const raw=m[2]?atob(m[3]):decodeURIComponent(m[3]);const arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return new File([arr],name||'my-import-video.mp4',{type:mime})}
+const miChromeVideoUrls=new Set();window.addEventListener('beforeunload',()=>{for(const u of miChromeVideoUrls)URL.revokeObjectURL(u)});
+async function miPlayVideo(idv){const v=db.videos.find(x=>x.id===idv);if(!v?.file){alert('No video file is linked to this entry. Reconnect the original video from your phone storage.');return}
+ const tab=window.open('about:blank','_blank');
+ try{const file=miDataUrlToFile(v.file,v.fileName||((v.title||'MY IMPORT video')+'.mp4'));const url=URL.createObjectURL(file);miChromeVideoUrls.add(url);if(tab){tab.location.replace(url)}else{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click()}}
+ catch(e){if(tab)tab.close();alert('Chrome could not open this video. Please reconnect the original file and try again.')}
 }
 window.playVideo=miPlayVideo;
 
@@ -476,25 +477,19 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigato
  }
  async function playFromPhone(idv){
   const v=db.videos.find(x=>x.id===idv);if(!v)return;
+  // Open a blank tab during the Play click so Chrome does not block the new tab.
+  const tab=window.open('about:blank','_blank');
   const file=await getVideoFile(v);
-  if(!file){
-   const again=confirm('Access to this phone video is unavailable. Select the original video again to reconnect it?');
-   if(again)await selectVideos();
-   return;
-  }
-  // Instant in-app playback: deliberately do not open Android share sheets or player choosers.
-  const player=document.getElementById('miVideoElement');
-  const shell=document.getElementById('miVideoPlayer');
-  if(!player||!shell){alert('The video player could not be opened. Refresh MY IMPORT and try again.');return;}
-  if(miObjectUrl){player.pause();player.removeAttribute('src');player.load();URL.revokeObjectURL(miObjectUrl);miObjectUrl='';}
-  miObjectUrl=URL.createObjectURL(file);
-  document.getElementById('miVideoTitle').textContent=v.title||file.name||'Playing video';
-  player.src=miObjectUrl;
-  shell.classList.add('open');
-  v.lastPlayed=Date.now();v.playCount=(v.playCount||0)+1;
-  persist();render();
-  try{await player.play();}catch(e){console.warn('Playback start was blocked by the browser',e);}
+  if(!file){if(tab)tab.close();const again=confirm('Chrome no longer has permission to this phone video. Select the original video again to reconnect it?');if(again)await selectVideos();return;}
+  try{
+   const url=URL.createObjectURL(file);
+   if(!window.__miChromeVideoUrls)window.__miChromeVideoUrls=new Set();
+   window.__miChromeVideoUrls.add(url);
+   if(tab){tab.location.replace(url)}else{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();}
+   v.lastPlayed=Date.now();v.playCount=(v.playCount||0)+1;persist();render();
+  }catch(e){if(tab)tab.close();alert('Chrome could not open this video. Try selecting the video again.');}
  }
+ window.addEventListener('beforeunload',()=>{for(const u of (window.__miChromeVideoUrls||[]))URL.revokeObjectURL(u)});
  window.playVideo=playFromPhone;
  const originalDelete=window.deleteVideo;
  window.deleteVideo=async function(idv){
