@@ -34,6 +34,25 @@ footer{display:none}.more-grid{display:grid;grid-template-columns:repeat(2,1fr);
 .media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.media-item{background:linear-gradient(145deg,#1d1222,#100d16);border:1px solid #542448;border-radius:15px;padding:9px;min-width:0}.media-item img{width:100%;height:155px;object-fit:cover;border-radius:10px;background:#211329}.media-item b{display:block;margin:7px 0 2px}.media-item button{width:100%;margin-top:7px}
 @media(min-width:650px){.media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+
+/* MY IMPORT personal controls — layered on top of Design 2 */
+:root{--user-card-scale:1;--user-grid-cols:2;--user-motion:1}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.soft-motion .page{animation-duration:.08s}
+.profile-grid,.media-grid,.video-grid{grid-template-columns:repeat(var(--user-grid-cols,2),minmax(0,1fr))!important}
+.profile,.media-item{padding:calc(9px * var(--user-card-scale,1))!important}
+.profile img,.profile .portrait{height:calc(160px * var(--user-card-scale,1))!important}
+.media-item img{height:calc(155px * var(--user-card-scale,1))!important}
+.card{padding:calc(10px * var(--user-card-scale,1))!important;gap:calc(12px * var(--user-card-scale,1))!important}
+.primary,nav button.active{background:linear-gradient(110deg,var(--accent),var(--accent2))!important}
+.private-mode .thumb,.private-mode .media-item img,.private-mode .profile img,.private-mode .profile .portrait{filter:blur(18px)!important}
+#miLockScreen{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at 50% 20%,#35112c,#08070d 65%);display:none;align-items:center;justify-content:center;padding:24px}
+#miLockScreen.open{display:flex}#miLockCard{width:min(100%,380px);padding:24px;border:1px solid #8b2e67;border-radius:22px;background:#160e1d;box-shadow:0 18px 60px #000b;text-align:center}
+#miLockCard .brandmark{margin:0 auto 12px}#miLockCard input{text-align:center;letter-spacing:8px;font-size:22px}
+#miVideoPlayer{position:fixed;inset:0;z-index:9000;background:#050408;display:none;flex-direction:column;padding:12px}#miVideoPlayer.open{display:flex}#miVideoPlayer video{width:100%;height:100%;min-height:0;object-fit:contain;background:#000}
+.mi-setting-row{margin:12px 0}.mi-setting-row label{display:block;margin-bottom:4px}.mi-inline{display:flex;gap:8px;align-items:center}.mi-inline>*{flex:1}
+@media(min-width:650px){.profile-grid,.media-grid,.video-grid{grid-template-columns:repeat(var(--user-grid-cols,3),minmax(0,1fr))!important}}
+
 </style>
 </head>
 <body>
@@ -107,7 +126,34 @@ footer{display:none}.more-grid{display:grid;grid-template-columns:repeat(2,1fr);
 <section id="more" class="page hidden"><h2>More sections</h2><p class="hint">Additional tools and library management.</p><div class="more-grid">
  <button onclick="page('studios')">🏢 &nbsp; Production studios</button><button onclick="page('scenes')">⏱ &nbsp; Best scenes</button><button onclick="page('games')">🎮 &nbsp; Games & entertainment</button><button onclick="page('images')">▧ &nbsp; Images</button><button onclick="page('gifs')">✧ &nbsp; GIFs</button><button onclick="page('settings')">⚙ &nbsp; Backup & privacy</button>
  </div></section>
-<section id="settings" class="page hidden"><h2>Backup & settings</h2><div class="panel"><p>Export your catalog as a JSON backup. This includes catalog details and saved performer photos/thumbnails, but not the full video files.</p><button class="primary" id="exportBtn">Export backup</button><label style="display:block;margin-top:15px">Restore a JSON backup</label><input id="importFile" type="file" accept="application/json"><button id="importBtn">Restore backup</button></div><div class="panel"><b>Privacy</b><p class="hint">Catalog data stays in this browser's local storage. If you clear browser data or uninstall/reset the browser, export a backup first. Avoid shared devices.</p><button id="clearBtn">Delete all app data</button></div></section>
+<section id="settings" class="page hidden"><h2>Backup & settings</h2><div class="panel"><p>Export your catalog as a JSON backup. This includes catalog details and saved performer photos/thumbnails, but not the full video files.</p><button class="primary" id="exportBtn">Export backup</button><label style="display:block;margin-top:15px">Restore a JSON backup</label><input id="importFile" type="file" accept="application/json"><button id="importBtn">Restore backup</button></div><div class="panel"><b>Privacy</b><p class="hint">Catalog data stays in this browser's local storage. If you clear browser data or uninstall/reset the browser, export a backup first. Avoid shared devices.</p><button id="clearBtn">Delete all app data</button></div>
+<div class="panel" id="miCustomization"><h3>Personal appearance</h3>
+ <div class="mi-setting-row"><label for="miAccent">Accent colour</label><select id="miAccent"><option value="pink">Neon pink & purple</option><option value="red">Crimson red</option><option value="purple">Royal purple</option><option value="blue">Electric blue</option><option value="gold">Champagne gold</option></select></div>
+ <div class="mi-setting-row"><label for="miCardSize">Card size</label><select id="miCardSize"><option value="compact">Compact</option><option value="standard">Standard</option><option value="large">Large</option></select></div>
+ <div class="mi-setting-row"><label for="miGridCols">Grid columns</label><select id="miGridCols"><option value="2">2 columns</option><option value="3">3 columns</option><option value="4">4 columns</option></select></div>
+ <div class="mi-setting-row"><label for="miMotion">Animation intensity</label><select id="miMotion"><option value="normal">Normal</option><option value="soft">Subtle</option><option value="off">Off</option></select></div>
+ <div class="mi-setting-row"><b>Home screen sections</b><p class="hint">Choose what appears on Home. Your catalog content is not deleted.</p>
+ <label><input type="checkbox" id="miShowHero" style="width:auto;margin-right:8px">Welcome banner</label>
+ <label><input type="checkbox" id="miShowStats" style="width:auto;margin-right:8px">Library statistics</label>
+ <label><input type="checkbox" id="miShowQuick" style="width:auto;margin-right:8px">Quick Access</label>
+ <label><input type="checkbox" id="miShowRecent" style="width:auto;margin-right:8px">Recently Added</label></div>
+ <button class="primary" id="miSaveAppearance">Save appearance</button>
+</div>
+<div class="panel" id="miPrivacy"><h3>App privacy lock</h3><p class="hint">Set a PIN to lock the app when it opens or after inactivity. This is an app-screen lock, not encryption of stored media.</p>
+ <div class="mi-setting-row"><label for="miPinNew">Create / change PIN (4–8 digits)</label><input id="miPinNew" type="password" inputmode="numeric" maxlength="8" placeholder="Enter a new PIN"></div>
+ <div class="mi-setting-row"><label for="miPinConfirm">Confirm PIN</label><input id="miPinConfirm" type="password" inputmode="numeric" maxlength="8" placeholder="Re-enter PIN"></div>
+ <div class="row"><button class="primary" id="miSetPin">Set PIN lock</button><button id="miRemovePin">Remove PIN</button></div>
+ <div class="mi-setting-row"><label for="miAutoLock">Automatic lock</label><select id="miAutoLock"><option value="0">Only when app is reopened</option><option value="1">After 1 minute</option><option value="5">After 5 minutes</option><option value="15">After 15 minutes</option><option value="30">After 30 minutes</option></select></div>
+ <label><input type="checkbox" id="miPrivateMode" style="width:auto;margin-right:8px">Private viewing mode (blur media previews)</label>
+ <div class="row" style="margin-top:10px"><button id="miLockNow">Lock now</button><button id="miTogglePrivate">Toggle private view</button></div>
+ <p class="hint">Biometric unlock is not exposed reliably to a GitHub Pages PWA. Your Android browser may offer biometrics through its own device security, but this app cannot enumerate or guarantee it.</p>
+</div>
+<div class="panel" id="miPlayerSettings"><h3>Preferred video player</h3>
+ <label for="miPlayerMode">Always use this playback method</label><select id="miPlayerMode"><option value="builtin">MY IMPORT built-in player</option><option value="android">Android share / open-with chooser</option></select>
+ <p class="hint">Android chooser mode sends the selected video to compatible apps shown by Android. A website cannot list every installed app or force Android to remember a specific third-party player. If Android offers “Always”, choose it in the system dialog.</p>
+ <button class="primary" id="miSavePlayer">Save player preference</button>
+</div>
+</section>
 </main><footer>MY PRIVATE LIBRARY · Personal use · Offline-ready after installation</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -300,8 +346,42 @@ $('clearBtn').onclick=()=>{if(confirm('Permanently delete all catalog data from 
  updateStorageInfo();
 })();
 
+// Personal appearance, privacy lock and preferred playback routing.
+const MI_PREF_KEY='myimport_preferences_v1', MI_SECURITY_KEY='myimport_security_v1';
+let miPrefs={accent:'pink',cardSize:'standard',gridCols:'2',motion:'normal',showHero:true,showStats:true,showQuick:true,showRecent:true,player:'builtin'};
+let miSecurity={pinHash:'',autoLock:0,privateMode:false};
+try{miPrefs={...miPrefs,...JSON.parse(localStorage.getItem(MI_PREF_KEY)||'{}')}}catch(e){}
+try{miSecurity={...miSecurity,...JSON.parse(localStorage.getItem(MI_SECURITY_KEY)||'{}')}}catch(e){}
+const miAccentMap={pink:['#ff2c91','#a94dff'],red:['#ff3b55','#b51e42'],purple:['#a855f7','#6d28d9'],blue:['#38bdf8','#2563eb'],gold:['#e8c77a','#b7791f']};
+function miSavePrefs(){localStorage.setItem(MI_PREF_KEY,JSON.stringify(miPrefs))}
+function miSaveSecurity(){localStorage.setItem(MI_SECURITY_KEY,JSON.stringify(miSecurity))}
+function miApplyPrefs(){const a=miAccentMap[miPrefs.accent]||miAccentMap.pink;document.documentElement.style.setProperty('--accent',a[0]);document.documentElement.style.setProperty('--accent2',a[1]);document.documentElement.style.setProperty('--user-card-scale',({compact:.82,standard:1,large:1.18})[miPrefs.cardSize]||1);document.documentElement.style.setProperty('--user-grid-cols',miPrefs.gridCols||'2');document.body.classList.toggle('reduce-motion',miPrefs.motion==='off');document.body.classList.toggle('soft-motion',miPrefs.motion==='soft');document.body.classList.toggle('private-mode',!!miSecurity.privateMode);const home=document.getElementById('home');if(home){const hero=home.querySelector('.hero'),stats=home.querySelector('.stats'),heads=home.querySelectorAll('.sectionhead'),quick=home.querySelector('.grid'),recent=home.querySelector('#homeResults');if(hero)hero.hidden=!miPrefs.showHero;if(stats)stats.hidden=!miPrefs.showStats;if(heads[0])heads[0].hidden=!miPrefs.showQuick;if(quick)quick.hidden=!miPrefs.showQuick;if(heads[1])heads[1].hidden=!miPrefs.showRecent;if(recent)recent.hidden=!miPrefs.showRecent}}
+function miFillSettings(){const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};set('miAccent',miPrefs.accent);set('miCardSize',miPrefs.cardSize);set('miGridCols',miPrefs.gridCols);set('miMotion',miPrefs.motion);set('miPlayerMode',miPrefs.player);set('miAutoLock',String(miSecurity.autoLock));for(const [id,k] of [['miShowHero','showHero'],['miShowStats','showStats'],['miShowQuick','showQuick'],['miShowRecent','showRecent']])document.getElementById(id).checked=!!miPrefs[k];document.getElementById('miPrivateMode').checked=!!miSecurity.privateMode}
+miFillSettings();miApplyPrefs();
+document.getElementById('miSaveAppearance').onclick=()=>{miPrefs.accent=document.getElementById('miAccent').value;miPrefs.cardSize=document.getElementById('miCardSize').value;miPrefs.gridCols=document.getElementById('miGridCols').value;miPrefs.motion=document.getElementById('miMotion').value;for(const [id,k] of [['miShowHero','showHero'],['miShowStats','showStats'],['miShowQuick','showQuick'],['miShowRecent','showRecent']])miPrefs[k]=document.getElementById(id).checked;miSavePrefs();miApplyPrefs();alert('Appearance saved.')};
+document.getElementById('miSavePlayer').onclick=()=>{miPrefs.player=document.getElementById('miPlayerMode').value;miSavePrefs();alert('Preferred playback method saved.')};
+document.getElementById('miPrivateMode').onchange=e=>{miSecurity.privateMode=e.target.checked;miSaveSecurity();miApplyPrefs()};document.getElementById('miTogglePrivate').onclick=()=>{miSecurity.privateMode=!miSecurity.privateMode;miSaveSecurity();miFillSettings();miApplyPrefs()};
+async function miHashPin(pin){if(!crypto?.subtle)throw new Error('Secure PIN storage requires HTTPS.');const bytes=new TextEncoder().encode('MYIMPORT|'+pin);const digest=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+document.getElementById('miSetPin').onclick=async()=>{const p=document.getElementById('miPinNew').value,c=document.getElementById('miPinConfirm').value;if(!/^\d{4,8}$/.test(p))return alert('PIN must contain 4 to 8 digits.');if(p!==c)return alert('PINs do not match.');try{miSecurity.pinHash=await miHashPin(p);miSaveSecurity();document.getElementById('miPinNew').value='';document.getElementById('miPinConfirm').value='';alert('PIN lock enabled.')}catch(e){alert(e.message||'Could not save PIN.')}};
+document.getElementById('miRemovePin').onclick=()=>{if(!miSecurity.pinHash)return alert('No PIN lock is configured.');if(!confirm('Remove the app PIN lock?'))return;miSecurity.pinHash='';miSaveSecurity();miLockScreen?.classList.remove('open');alert('PIN lock removed.')};
+document.getElementById('miAutoLock').onchange=e=>{miSecurity.autoLock=Number(e.target.value);miSaveSecurity()};
+const miLockScreen=document.createElement('div');miLockScreen.id='miLockScreen';miLockScreen.innerHTML='<div id="miLockCard"><div class="brandmark">♛</div><h2>MY IMPORT</h2><p class="hint">Your private library is locked</p><input id="miUnlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off"><button class="primary" id="miUnlockButton" style="width:100%">Unlock</button><p id="miUnlockError" class="hint"></p></div>';document.body.appendChild(miLockScreen);
+function miLock(){if(!miSecurity.pinHash)return;miLockScreen.classList.add('open');document.getElementById('miUnlockPin').value='';document.getElementById('miUnlockError').textContent='';setTimeout(()=>document.getElementById('miUnlockPin').focus(),80)}
+async function miUnlock(){const p=document.getElementById('miUnlockPin').value;try{if(await miHashPin(p)===miSecurity.pinHash){miLockScreen.classList.remove('open');miLastActivity=Date.now()}else document.getElementById('miUnlockError').textContent='Incorrect PIN. Try again.'}catch(e){document.getElementById('miUnlockError').textContent='PIN verification is unavailable.'}}
+document.getElementById('miUnlockButton').onclick=miUnlock;document.getElementById('miUnlockPin').addEventListener('keydown',e=>{if(e.key==='Enter')miUnlock()});
+let miLastActivity=Date.now();function miTouch(){miLastActivity=Date.now()}['pointerdown','touchstart','keydown','scroll'].forEach(ev=>document.addEventListener(ev,miTouch,{passive:true}));document.addEventListener('visibilitychange',()=>{if(document.hidden&&miSecurity.pinHash)miLock()});setInterval(()=>{if(miSecurity.pinHash&&miSecurity.autoLock>0&&!miLockScreen.classList.contains('open')&&Date.now()-miLastActivity>miSecurity.autoLock*60000)miLock()},10000);
+if(miSecurity.pinHash)miLock();
+// A PWA cannot enumerate installed Android apps. It can invoke the Android share sheet
+// with a real File, or keep playback inside the app, and remember that routing preference.
+const miPlayer=document.createElement('div');miPlayer.id='miVideoPlayer';miPlayer.innerHTML='<div class="row" style="flex:0 0 auto"><b id="miVideoTitle">Playing video</b><button id="miVideoClose">✕ Close</button></div><video id="miVideoElement" controls playsinline autoplay></video>';document.body.appendChild(miPlayer);let miObjectUrl='';document.getElementById('miVideoClose').onclick=()=>{const v=document.getElementById('miVideoElement');v.pause();v.removeAttribute('src');v.load();miPlayer.classList.remove('open');if(miObjectUrl){URL.revokeObjectURL(miObjectUrl);miObjectUrl=''}};
+function miDataUrlToFile(data,name){const m=String(data).match(/^data:([^;,]+)?(;base64)?,(.*)$/s);if(!m)throw new Error('The saved video is not in a shareable data format.');const mime=m[1]||'video/mp4';const raw=m[2]?atob(m[3]):decodeURIComponent(m[3]);const arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return new File([arr],name||'my-import-video.mp4',{type:mime})}
+async function miPlayVideo(idv){const v=db.videos.find(x=>x.id===idv);if(!v?.file){alert('No video file was added to this entry. Edit it and select a local video file.');return}if(miPrefs.player==='android'){try{const file=miDataUrlToFile(v.file,v.fileName||((v.title||'video')+'.mp4'));if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:v.title||'MY IMPORT video'});return}alert('Android file sharing is not available in this browser. Opening the built-in player instead.')}catch(e){if(e?.name==='AbortError')return;alert('Could not hand this video to Android. Opening the built-in player instead.')}}
+ if(miObjectUrl)URL.revokeObjectURL(miObjectUrl);const file=miDataUrlToFile(v.file,v.fileName||'my-import-video.mp4');miObjectUrl=URL.createObjectURL(file);document.getElementById('miVideoTitle').textContent=v.title||'Playing video';const player=document.getElementById('miVideoElement');player.src=miObjectUrl;miPlayer.classList.add('open');player.play().catch(()=>{});
+}
+window.playVideo=miPlayVideo;
 
-load();renderAll();
+load();renderAll();miApplyPrefs();
+
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
