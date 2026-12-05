@@ -32,3 +32,8 @@ Never upload your backup, private videos or private photos to a public GitHub re
 - New adult-themed, non-graphic Truth or Dare and Would You Rather games.
 - Bulk selection supports the current tab or all remaining free and locked profiles, with clear selection and delete selected controls. Bulk deletion also removes selected profiles’ saved photos and attachments.
 - Existing localStorage key mpl_catalog_v1 is preserved; the service worker cache is bumped to v4.
+
+
+V3 Google Images shortcut
+-------------------------
+Open a performer profile and tap "Search Google Images". The app opens Google Images with that performer's name plus "xxx hot pic". To add a result, open it in Google Images, long-press the image and choose Download image, return to the app, then choose the downloaded file under Change profile photo. Android/browser security does not allow a website to directly take an image from a separate Google tab and save it into the app without the user's download/upload action. Use only images you have the right to use.
