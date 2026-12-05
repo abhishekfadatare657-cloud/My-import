@@ -66,3 +66,11 @@ Samsung Internet and Android may copy an image URL or webpage text instead of th
 - Export a JSON backup from the app before replacing the deployed files.
 - This ZIP is a project package, not a deployment. Upload the contents of `My-import-main` to the root of your existing GitHub repository and commit the changes.
 - Do not upload private catalog backups or personal media to the public repository.
+
+
+FILE MANAGER UPGRADE v1
+- Original video files stay in phone storage; MY IMPORT stores metadata and compressed thumbnails only.
+- On browsers supporting the File System Access API, selected file handles are saved in IndexedDB and access can be re-authorized.
+- Other browsers use a multi-select fallback; those files may need to be selected again after the page is closed.
+- Android system share sheet is used to pass a selected video to compatible apps when supported. A PWA cannot guarantee a dedicated Android ACTION_VIEW player chooser; that requires a native Android companion.
+- Removing a catalog entry never deletes the original phone file.
