@@ -6,7 +6,7 @@
 - Every 5 correct quiz answers unlocks one more locked profile (up to 50).
 - Quiz moves to the next question after an answer and finishes the round automatically.
 - Score, correct-answer count, unlocked profiles and added profile photos are saved in this browser.
-- Neutral portrait placeholders are included. No nude images are included; add only lawful, non-explicit photos you have permission to use.
+- Profile cards include a Find face photo shortcut for each free and locked performer; it opens a name-specific image search so you can choose and upload the correct non-explicit portrait. Automatic matching is not guaranteed, so check the face before saving. No nude images are included.
 
 ## Update your GitHub Pages app
 1. Export a JSON backup from your current app first.
@@ -28,3 +28,7 @@ Never upload your backup, private videos or private photos to a public GitHub re
 - Video attachments link to existing Videos entries; they do not duplicate large video files.
 - For accurate face portraits, use Find face photo online and save a suitable non-explicit image, then upload it. Automatic image matching is not guaranteed.
 - Keep photos under 2 MB and GIFs/images under 1.5 MB to reduce storage problems.
+
+- New adult-themed, non-graphic Truth or Dare and Would You Rather games.
+- Bulk selection supports the current tab or all remaining free and locked profiles, with clear selection and delete selected controls. Bulk deletion also removes selected profiles’ saved photos and attachments.
+- Existing localStorage key mpl_catalog_v1 is preserved; the service worker cache is bumped to v4.
