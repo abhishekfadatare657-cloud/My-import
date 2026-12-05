@@ -1,17 +1,10 @@
 {
-  "name": "MY IMPORT \u2014 Personal Media Library",
+  "name": "MY IMPORT",
   "short_name": "MY IMPORT",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#09090d",
-  "theme_color": "#09090d",
-  "description": "Personal media library with category image management",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#08070d",
+  "theme_color": "#08070d",
+  "description": "Private offline-first personal media library",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
 }
