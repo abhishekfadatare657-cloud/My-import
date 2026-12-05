@@ -6,52 +6,62 @@
 <meta name="theme-color" content="#10111a">
 <meta name="description" content="Private offline-first personal video library">
 <link rel="manifest" href="manifest.json">
-<title>MY IMPORT — Personal Media Library</title>
+<title>My Private Library</title>
 <style>
-:root{color-scheme:dark;--bg:#090811;--panel:#171323;--panel2:#241b32;--text:#f8f3ff;--muted:#b8a9c9;--accent:#f04fc6;--line:#493052}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#21102b 0%,var(--bg) 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#090811ee;backdrop-filter:blur(12px);padding:16px 16px 10px;border-bottom:1px solid var(--line)}
-h1{font-size:21px;margin:0 0 4px}h2{font-size:19px;margin:8px 0 14px}.muted,.hint{color:var(--muted);font-size:13px}
-nav{display:flex;gap:8px;overflow:auto;padding:10px 12px;background:var(--bg);position:sticky;top:72px;z-index:4}
-nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:22px;padding:9px 13px}
-nav button.active,.primary{background:linear-gradient(135deg,#f04fc6,#9d5cff);color:#160d20;border-color:var(--accent);font-weight:700}
-main{padding:12px 14px 90px;max-width:900px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:linear-gradient(145deg,#25283a,#171a27);border:1px solid var(--line);padding:16px;border-radius:15px;min-height:110px}.tile b{display:block;font-size:17px;margin-top:8px}
-input,select,textarea{width:100%;background:#10121c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;margin:5px 0 12px;font:inherit}
-label{font-size:13px;color:var(--muted)}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--panel2);color:var(--text);font:inherit}
-button:disabled{opacity:.45}.primary{border:0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-.card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:13px;margin:9px 0;align-items:center}
-.thumb{width:86px;height:70px;object-fit:cover;background:#292d40;border-radius:9px;flex-shrink:0}.card strong{display:block}.card small{color:var(--muted)}
-.tag{display:inline-block;background:#302b48;color:#d9ccff;border-radius:20px;padding:4px 8px;font-size:11px;margin:3px 3px 0 0}
-.hidden{display:none!important}.choice{width:100%;text-align:left;margin:5px 0}.choice.correct{border-color:#4ade80;background:#153522}.choice.wrong{border-color:#fb7185;background:#401d29}
-.progress{height:7px;background:#303448;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent)}
-footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:9px;background:#090811ee;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root{color-scheme:dark;--bg:#08070d;--panel:#15101c;--panel2:#211329;--text:#fff8ff;--muted:#b9a9c0;--accent:#ff2c91;--accent2:#a94dff;--line:#542448;--gold:#e8c77a;--shadow:0 12px 34px #0009,0 0 18px #ff2c9120}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#45112e 0,transparent 42%),linear-gradient(180deg,#09070d,#100812 52%,#08070d);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:88px}
+header{position:sticky;top:0;z-index:20;background:#09070df2;backdrop-filter:blur(18px);padding:12px 15px 11px;border-bottom:1px solid #542448;box-shadow:0 6px 24px #0008}
+.brandline{display:flex;align-items:center;gap:10px}.brandmark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#ff2c91,#6b1bb5);box-shadow:0 0 22px #ff2c9160;font-size:23px}.brandcopy{min-width:0;flex:1}.brandcopy h1{font-size:20px;letter-spacing:.5px;margin:0;font-weight:900}.brandcopy h1 span{color:#ff3b9b}.brandcopy .muted{font-size:10px;letter-spacing:1.2px;text-transform:uppercase}.header-actions{display:flex;gap:7px}.iconbtn{width:38px;height:38px;padding:0;border-radius:13px;font-size:18px;background:#1b1020;border:1px solid #713054}
+#globalSearch{margin:10px 0 0;border-radius:24px;background:#160e1b;border-color:#793054;padding:11px 15px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#0c0811f5;backdrop-filter:blur(20px);border-top:1px solid #783052;box-shadow:0 -8px 30px #0009}
+nav button{border:0;background:transparent;color:#c7b5cc;border-radius:14px;padding:7px 2px 5px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}nav button .navico{font-size:19px;line-height:1.1}nav button.active{background:linear-gradient(145deg,#ff2c91,#8d1a77);color:white;box-shadow:0 0 18px #ff2c9150;font-weight:800}
+main{padding:12px 13px 24px;max-width:620px;margin:auto}.page{animation:fadein .18s ease}@keyframes fadein{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:18px;margin:5px 0 12px;letter-spacing:.1px}h3{font-size:15px}.muted,.hint{color:var(--muted);font-size:12px}.panel{background:linear-gradient(145deg,#1b1020,#100c15);border:1px solid #542448;border-radius:19px;padding:14px;margin:12px 0;box-shadow:var(--shadow)}
+.hero{position:relative;overflow:hidden;min-height:190px;border-radius:22px;padding:22px 17px;background:radial-gradient(circle at 85% 35%,#b51c62 0,transparent 32%),linear-gradient(115deg,#310d27,#130c1a 58%,#421044);border:1px solid #d62d80;box-shadow:0 12px 32px #0008,0 0 24px #ff2c9125}.hero:after{content:'✦';position:absolute;right:22px;top:17px;font-size:86px;color:#ffb4d51c}.hero .eyebrow{font-size:10px;letter-spacing:2px;color:#ffc2df;text-transform:uppercase}.hero h2{font-size:28px;line-height:1.05;max-width:270px;margin:10px 0}.hero p{max-width:220px;color:#e5cbdc;font-size:12px}.hero .primary{margin-top:7px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 9px}.sectionhead h2{margin:0}.sectionhead small{color:#ff8bc2}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:linear-gradient(145deg,#2a1230,#140d1c);border:1px solid #703056;padding:14px 12px;border-radius:17px;min-height:100px;box-shadow:0 8px 22px #0005}.tile .tileico{font-size:25px;display:block;margin-bottom:7px}.tile b{display:block;font-size:14px}.tile span{color:var(--muted);font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}.stat{padding:10px 6px;text-align:center;border-radius:14px;background:#160e1d;border:1px solid #542448}.stat strong{display:block;color:#ff7eb9;font-size:17px}.stat span{font-size:10px;color:var(--muted)}
+input,select,textarea{width:100%;background:#0e0a13;color:var(--text);border:1px solid #60304e;border-radius:12px;padding:12px;margin:5px 0 12px;font:inherit}label{font-size:12px;color:#d8b9ce}button{cursor:pointer;border:1px solid #663052;border-radius:12px;padding:10px 13px;background:#24142b;color:var(--text);font:inherit}button:disabled{opacity:.45}.primary{background:linear-gradient(110deg,#ff2c91,#a63eff);color:white;border:0;font-weight:800;box-shadow:0 5px 18px #ff2c9130}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.card{display:flex;gap:12px;background:linear-gradient(145deg,#1d1222,#100d16);border:1px solid #542448;padding:10px;border-radius:15px;margin:9px 0;align-items:center;box-shadow:0 6px 18px #0005}.thumb{width:86px;height:70px;object-fit:cover;background:#292d40;border-radius:11px;flex-shrink:0}.card strong{display:block}.card small{color:var(--muted)}.tag{display:inline-block;background:#3a1836;color:#ffc0df;border-radius:20px;padding:4px 8px;font-size:11px;margin:3px 3px 0 0}
+.hidden{display:none!important}.choice{width:100%;text-align:left;margin:5px 0}.choice.correct{border-color:#4ade80;background:#153522}.choice.wrong{border-color:#fb7185;background:#401d29}.progress{height:7px;background:#303448;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#ff2c91,#a94dff)}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.profile{background:linear-gradient(145deg,#241329,#100d16);border:1px solid #713254;border-radius:17px;padding:9px;min-width:0;box-shadow:var(--shadow)}.profile img,.portrait{width:100%;height:160px;object-fit:cover;border-radius:12px;background:#25283a;display:flex;align-items:center;justify-content:center}.portrait{font-size:42px;background:radial-gradient(circle at 50% 38%,#d9b39a 0 18%,transparent 19%),radial-gradient(ellipse at 50% 100%,#8b91a9 0 38%,transparent 39%),linear-gradient(135deg,#34364d,#191b28)}.profile b{display:block;margin:8px 0 3px;font-size:13px}.profile small{font-size:10px}.locked-profile{opacity:.65}
+footer{display:none}.more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.more-grid button{text-align:left;min-height:68px;background:linear-gradient(145deg,#26122d,#130d19)}
+@media(min-width:650px){main{padding-top:20px}.profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{min-height:230px}.hero h2{font-size:34px}}
 
-.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.profile{background:linear-gradient(155deg,#21172d,#15111e);border:1px solid #57365f;border-radius:16px;padding:10px;min-width:0;box-shadow:0 8px 22px #0005;cursor:pointer;transition:transform .16s,border-color .16s}.profile:active{transform:scale(.985)}
-.profile img,.portrait{width:100%;height:125px;object-fit:cover;border-radius:10px;background:#25283a;display:flex;align-items:center;justify-content:center}
-.portrait{font-size:42px;background:radial-gradient(circle at 50% 38%,#d9b39a 0 18%,transparent 19%),radial-gradient(ellipse at 50% 100%,#8b91a9 0 38%,transparent 39%),linear-gradient(135deg,#34364d,#191b28)}
-.profile b{display:block;margin:8px 0 3px;font-size:14px}.profile-actions{display:flex;gap:6px;margin-top:9px}.profile-actions button{flex:1;padding:8px 5px;font-size:11px;border-color:#74447d;background:#2a1d36}.profile-actions button:first-child{background:linear-gradient(135deg,#e84fc2,#9a5cff);color:#160d20;border:0;font-weight:700}.profile-open{font-size:11px;color:#d6a8f1;margin-top:4px}.profile-detail-hero{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.profile-detail-hero img,.profile-detail-hero .portrait{width:112px;height:132px;object-fit:cover;border-radius:14px;flex:none}.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.detail-actions button{min-height:48px}.detail-list{display:grid;gap:8px}.detail-empty{padding:16px;border:1px dashed #60436a;border-radius:12px;color:var(--muted);font-size:13px}
-@media(min-width:650px){.profile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.profile{cursor:pointer;transition:transform .16s,border-color .16s}.profile:active{transform:scale(.985)}
+.profile-actions{display:flex;gap:6px;margin-top:9px}.profile-actions button{flex:1;padding:8px 5px;font-size:11px;border-color:#74447d;background:#2a1d36}.profile-actions button:first-child{background:linear-gradient(135deg,#ff2c91,#a94dff);color:#fff;border:0;font-weight:800}.profile-open{font-size:11px;color:#f18bc4;margin-top:4px}
+.profile-detail-hero{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.profile-detail-hero img,.profile-detail-hero .portrait{width:112px;height:132px;object-fit:cover;border-radius:14px;flex:none}.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.detail-actions button{min-height:48px}.detail-list{display:grid;gap:8px}.detail-empty{padding:16px;border:1px dashed #60436a;border-radius:12px;color:var(--muted);font-size:13px}
+.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.media-item{background:linear-gradient(145deg,#1d1222,#100d16);border:1px solid #542448;border-radius:15px;padding:9px;min-width:0}.media-item img{width:100%;height:155px;object-fit:cover;border-radius:10px;background:#211329}.media-item b{display:block;margin:7px 0 2px}.media-item button{width:100%;margin-top:7px}
+@media(min-width:650px){.media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 </style>
 </head>
 <body>
-<header><h1>MY PRIVATE LIBRARY</h1><div class="muted">Personal media catalog · stored on this device</div></header>
+<header>
+ <div class="brandline"><div class="brandmark">♛</div><div class="brandcopy"><h1>MY <span>IMPORT</span></h1><div class="muted">Your personal 18+ media library</div></div><div class="header-actions"><button class="iconbtn" aria-label="Notifications" onclick="alert('You are all caught up.')">♧</button><button class="iconbtn" aria-label="Settings" onclick="page('settings')">⚙</button></div></div>
+ <input id="globalSearch" placeholder="⌕  Search videos, performers, tags..." aria-label="Search library">
+</header>
 <nav id="nav">
-<button class="active" data-page="home">Home</button><button data-page="videos">Videos</button><button data-page="performers">Performers</button><button data-page="studios">Studios</button><button data-page="scenes">Best Scenes</button><button data-page="favorites">Favorites</button><button data-page="games">Games</button><button data-page="settings">Backup</button>
+<button class="active" data-page="home"><span class="navico">⌂</span>Home</button><button data-page="performers"><span class="navico">♛</span>Performers</button><button data-page="videos"><span class="navico">▣</span>Library</button><button data-page="favorites"><span class="navico">♡</span>Favorites</button><button data-page="more"><span class="navico">⋯</span>More</button>
 </nav>
 <main>
 <section id="home" class="page">
- <div class="panel"><h2>Your library</h2><div class="grid">
-  <div class="tile">🎞️<b id="videoCount">0 Videos</b><span class="muted">Catalog entries</span></div>
-  <div class="tile">⭐<b id="favCount">0 Favorites</b><span class="muted">Saved items</span></div>
-  <div class="tile">👤<b id="performerCount">0 Performers</b><span class="muted">Your labels</span></div>
-  <div class="tile">🏢<b id="studioCount">0 Studios</b><span class="muted">Production names</span></div>
- </div></div>
- <div class="panel"><h2>Quick search</h2><input id="globalSearch" placeholder="Search title, performer, studio or tag"><div id="homeResults"></div></div>
- <p class="hint">This app catalogs media you add yourself. It does not identify people automatically or download videos.</p>
+ <div class="hero"><div class="eyebrow">Welcome to your private library</div><h2>MY IMPORT<br><span style="color:#ff4a9f">Explore. Organize. Enjoy.</span></h2><p>Your personal space for organizing videos, performer profiles and saved media.</p><button class="primary" onclick="page('videos')">Open My Library →</button></div>
+ <div class="stats">
+  <div class="stat"><strong id="videoCount">0</strong><span>VIDEOS</span></div><div class="stat"><strong id="favCount">0</strong><span>FAVORITES</span></div><div class="stat"><strong id="performerCount">0</strong><span>PERFORMERS</span></div><div class="stat"><strong id="studioCount">0</strong><span>STUDIOS</span></div>
+ </div>
+ <div class="sectionhead"><h2>Quick Access</h2><small>YOUR LIBRARY</small></div>
+ <div class="grid">
+  <button class="tile" onclick="page('performers')"><span class="tileico">♛</span><b>Performers</b><span>Browse profiles</span></button>
+  <button class="tile" onclick="page('videos')"><span class="tileico">▶</span><b>My Videos</b><span>Manage your catalog</span></button>
+  <button class="tile" onclick="page('favorites')"><span class="tileico">♡</span><b>Favorites</b><span>Your saved picks</span></button>
+  <button class="tile" onclick="page('more')"><span class="tileico">▦</span><b>More Sections</b><span>Studios, scenes, games</span></button>
+  <button class="tile" onclick="page('images')"><span class="tileico">▧</span><b>Images</b><span>Saved image collection</span></button>
+  <button class="tile" onclick="page('gifs')"><span class="tileico">✧</span><b>GIFs</b><span>Animated media collection</span></button>
+ </div>
+ <div class="sectionhead"><h2>Recently Added</h2><small onclick="page('videos')">SEE LIBRARY →</small></div>
+ <div id="homeResults"></div>
+ <p class="hint">Personal media organizer · Your catalog remains stored in this browser.</p>
 </section>
 <section id="videos" class="page hidden">
  <div class="row"><h2>Videos</h2><button class="primary" id="addVideoBtn">＋ Add video</button></div>
@@ -73,20 +83,17 @@ footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:9px;back
 <div class="panel"><label>Add a personal performer entry (optional)</label><div class="row"><input id="pName" placeholder="Performer name"><button class="primary" id="addPerformer">Add</button></div><label>Optional non-explicit profile photo</label><input id="pPhoto" type="file" accept="image/*"><div class="hint">Photo is stored only in this browser. No face recognition is used.</div></div>
 <div id="rosterList" class="profile-grid"></div><h3>Your added entries</h3><div id="performerList"></div></section>
 <section id="performerDetail" class="page hidden">
- <div class="row"><button id="backToPerformers">← Back to performers</button><span class="hint">Performer profile</span></div>
- <div class="panel">
-  <div class="profile-detail-hero"><div id="detailPortrait"></div><div style="flex:1;min-width:180px"><h2 id="detailName">Performer</h2><p class="hint" id="detailMeta">Your personal profile</p></div></div>
-  <div class="detail-actions">
-   <button class="primary" id="detailChooseImage">▣ Choose image</button>
-   <button id="detailPasteImage">▤ Paste image</button>
-  </div>
-  <p class="hint">Choose image opens Google Images in your browser with this performer's name. Paste image saves an image copied to your clipboard as this profile picture.</p>
+ <div class="row"><button id="backToPerformers">← Performers</button><span class="hint">PROFILE</span></div>
+ <div class="panel"><div class="profile-detail-hero"><div id="detailPortrait" class="portrait">👤</div><div style="flex:1;min-width:160px"><h2 id="detailName">Performer</h2><p id="detailMeta" class="hint">Personal library profile</p></div></div>
+  <div class="detail-actions"><button id="detailChooseImage" class="primary">Choose image</button><button id="detailPasteImage">Paste image</button></div>
   <input id="detailImageFallback" type="file" accept="image/*" class="hidden">
  </div>
- <div class="panel"><h3>Videos</h3><div id="detailVideos" class="detail-list"></div></div>
- <div class="panel"><h3>Images</h3><div id="detailImages" class="detail-list"><p class="hint">No images added to this profile yet.</p></div></div>
- <div class="panel"><h3>GIFs</h3><div id="detailGifs" class="detail-list"><p class="hint">No GIFs added to this profile yet.</p></div></div>
+ <h3>Videos</h3><div id="detailVideos" class="detail-list"></div>
+ <h3>Images</h3><div id="detailImages" class="media-grid"></div>
+ <h3>GIFs</h3><div id="detailGifs" class="media-grid"></div>
 </section>
+<section id="images" class="page hidden"><div class="row"><h2>Images</h2><span class="hint">YOUR COLLECTION</span></div><div class="panel"><label>Add image</label><input id="imageFile" type="file" accept="image/*"><label>Title</label><input id="imageTitle" placeholder="Image title"><label>Performer (optional)</label><input id="imagePerformer" placeholder="Performer name"><button class="primary" id="addImage">＋ Save image</button></div><div id="imageList" class="media-grid"></div></section>
+<section id="gifs" class="page hidden"><div class="row"><h2>GIFs</h2><span class="hint">YOUR COLLECTION</span></div><div class="panel"><label>Add GIF</label><input id="gifFile" type="file" accept="image/gif"><label>Title</label><input id="gifTitle" placeholder="GIF title"><label>Performer (optional)</label><input id="gifPerformer" placeholder="Performer name"><button class="primary" id="addGif">＋ Save GIF</button></div><div id="gifList" class="media-grid"></div></section>
 <section id="studios" class="page hidden"><h2>Production studios</h2><div class="panel"><label>Add studio / channel name</label><div class="row"><input id="sName" placeholder="Studio name"><button class="primary" id="addStudio">Add</button></div></div><div id="studioList"></div></section>
 <section id="scenes" class="page hidden"><h2>Best Scenes</h2><p class="hint">Bookmark a timestamp and personal rating for a video.</p><div class="panel"><label>Video</label><select id="sceneVideo"></select><label>Timestamp (e.g. 00:12:30)</label><input id="sceneTime" placeholder="00:00:00"><label>Personal note</label><input id="sceneNote" placeholder="Optional note"><button class="primary" id="addScene">Save scene bookmark</button></div><div id="sceneList"></div></section>
 <section id="favorites" class="page hidden"><h2>Favorite videos</h2><div id="favoriteList"></div></section>
@@ -96,6 +103,9 @@ footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:9px;back
  <div id="quizArea" class="panel hidden"></div><div id="makeoverArea" class="panel hidden"></div>
  <div class="panel"><b>Game progress</b><p id="gameScore">0 points</p><p id="correctCount" class="hint">0 correct answers</p><span class="hint">Your score and unlocked profiles are saved on this device.</span></div>
 </section>
+<section id="more" class="page hidden"><h2>More sections</h2><p class="hint">Additional tools and library management.</p><div class="more-grid">
+ <button onclick="page('studios')">🏢 &nbsp; Production studios</button><button onclick="page('scenes')">⏱ &nbsp; Best scenes</button><button onclick="page('games')">🎮 &nbsp; Games & entertainment</button><button onclick="page('images')">▧ &nbsp; Images</button><button onclick="page('gifs')">✧ &nbsp; GIFs</button><button onclick="page('settings')">⚙ &nbsp; Backup & privacy</button>
+ </div></section>
 <section id="settings" class="page hidden"><h2>Backup & settings</h2><div class="panel"><p>Export your catalog as a JSON backup. This includes catalog details and saved performer photos/thumbnails, but not the full video files.</p><button class="primary" id="exportBtn">Export backup</button><label style="display:block;margin-top:15px">Restore a JSON backup</label><input id="importFile" type="file" accept="application/json"><button id="importBtn">Restore backup</button></div><div class="panel"><b>Privacy</b><p class="hint">Catalog data stays in this browser's local storage. If you clear browser data or uninstall/reset the browser, export a backup first. Avoid shared devices.</p><button id="clearBtn">Delete all app data</button></div></section>
 </main><footer>MY PRIVATE LIBRARY · Personal use · Offline-ready after installation</footer>
 <script>
@@ -103,26 +113,27 @@ const $=id=>document.getElementById(id);
 const DBKEY='mpl_catalog_v1';
 const ROSTER={"free": ["Jenna Jameson", "Sasha Grey", "Mia Khalifa", "Riley Reid", "Angela White", "Lisa Ann", "Abella Danger", "Alexis Texas", "Adriana Chechik", "Asa Akira", "Brandi Love", "Lana Rhoades", "Eva Lovia", "Tori Lane", "Remy LaCroix", "Mia Malkova", "Brooklyn Chase", "Jane Wilde", "Dani Jensen", "Nicole Doshi", "Gabbie Carter", "Alex Grey", "Kissa Sins", "Abbie Maley", "Marley Brinx", "Emily Willis", "Kendra Sunderland", "Nicole Aniston", "Tori Black", "Dani Daniels", "Eva Elfie", "Vanna Bardot", "Autumn Falls", "Kenzie Reeves", "Violet Myers", "Gianna Dior", "Jessa Rhodes", "Aaliyah Hadid", "Kira Noir", "Charlotte Sartre", "Dillion Harper", "Sky Bri", "Valentina Nappi", "Little Caprice", "Cherie DeVille", "Rachel Starr", "Bonnie Rotten", "Jynx Maze", "Penny Pax", "Romi Rain"], "locked": ["Jade Kush", "Kali Roses", "Ava Addams", "Abigail Mac", "Ariana Marie", "Brandi Belle", "Carter Cruise", "Casey Calvert", "Cory Chase", "Daisy Stone", "Darcie Dolce", "Dava Foxx", "Elsa Jean", "Gina Valentina", "Harley Dean", "Jillian Janson", "Kagney Linn Karter", "Kenzie Taylor", "Kimmy Granger", "Lena Paul", "London River", "Megan Rain", "Melissa Moore", "Natalia Starr", "Nina North", "Olivia Austin", "Piper Perri", "Raven Hart", "Riley Star", "Samantha Saint", "Serena Blair", "Shyla Stylez", "Sinn Sage", "Stoya", "Tiffany Tatum", "Valerie Kay", "Veronica Avluv", "Victoria June", "Whitney Wright", "Zoe Parker", "Alexis Fawx", "Aubrey Black", "Ava Dalush", "Brianna Beach", "Brooklyn Gray", "Gia Derza", "Jenna Sativa", "Karma Rx", "Molly Stewart", "Vicki Chase"]};
 let rosterTab='free', quizRound=[], quizIndex=0, quizCorrect=0, quizAnswered=false;
-let db={videos:[],performers:[],studios:[],scenes:[],score:0}, editing=null, pendingPerformerPhoto=null;
+let db={videos:[],performers:[],studios:[],scenes:[],score:0,images:[],gifs:[]}, editing=null, pendingPerformerPhoto=null;
+let activeRosterKey=null;
 function load(){try{db={...db,...JSON.parse(localStorage.getItem(DBKEY)||'{}')}}catch(e){}}
 function save(){localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function dataURL(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
-function page(name){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==name));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));if(name==='scenes')fillSceneSelect()}
-$('nav').addEventListener('click',e=>{if(e.target.dataset.page)page(e.target.dataset.page)});
+function page(name){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==name));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));if(name==='scenes')fillSceneSelect();if(name==='images'||name==='gifs')renderMedia(name);if(name==='performerDetail'&&activeRosterKey)refreshRosterProfile()}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)page(b.dataset.page)});
 function videoCard(v){return `<div class="card"><img class="thumb" src="${v.image||''}" onerror="this.style.visibility='hidden'"><div style="flex:1;min-width:0"><strong>${esc(v.title)}</strong><small>${esc(v.performers||'No performer')} · ${esc(v.studio||'No studio')}</small><div>${(v.tags||'').split(',').filter(Boolean).map(t=>`<span class="tag">${esc(t.trim())}</span>`).join('')}</div><div class="row" style="margin-top:7px"><button onclick="toggleFav('${v.id}')">${v.favorite?'★ Favorited':'☆ Favorite'}</button><button onclick="playVideo('${v.id}')">▶ Play</button><button onclick="editVideo('${v.id}')">Edit</button><button onclick="deleteVideo('${v.id}')">Delete</button></div></div></div>`}
 function renderVideos(){const q=$('videoSearch').value.toLowerCase();$('videoList').innerHTML=db.videos.filter(v=>(v.title+' '+v.performers+' '+v.studio+' '+v.tags).toLowerCase().includes(q)).map(videoCard).join('')||'<p class="muted">No videos yet. Add your first catalog entry.</p>'}
 function renderAll(){
- $('videoCount').textContent=db.videos.length+' Videos';$('favCount').textContent=db.videos.filter(v=>v.favorite).length+' Favorites';
+ $('videoCount').textContent=db.videos.length;$('favCount').textContent=db.videos.filter(v=>v.favorite).length;
  $('performerCount').textContent=(ROSTER.free.length+ROSTER.locked.length+db.performers.length)+' Profiles';
- $('studioCount').textContent=db.studios.length+' Studios';$('gameScore').textContent=db.score+' points';
+ $('studioCount').textContent=db.studios.length;$('gameScore').textContent=db.score+' points';
  $('correctCount').textContent=(db.quizCorrect||0)+' correct answers';renderVideos();renderRoster();
  $('performerList').innerHTML=db.performers.map(p=>`<div class="card">${p.photo?`<img class="thumb" src="${p.photo}">`:'<div class="thumb portrait">👤</div>'}<div style="flex:1"><b>${esc(p.name)}</b><div class="hint">Your added entry</div><button onclick="deletePerformer('${p.id}')">Delete</button></div></div>`).join('')||'<p class="muted">No custom entries yet.</p>';
  $('studioList').innerHTML=db.studios.map(s=>`<div class="card"><b style="flex:1">${esc(s.name)}</b><button onclick="deleteStudio('${s.id}')">Delete</button></div>`).join('')||'<p class="muted">No studios yet.</p>';
  $('favoriteList').innerHTML=db.videos.filter(v=>v.favorite).map(videoCard).join('')||'<p class="muted">No favorites yet.</p>';
  $('sceneList').innerHTML=db.scenes.map(s=>`<div class="card"><div style="flex:1"><b>${esc(db.videos.find(v=>v.id===s.videoId)?.title||'Video removed')}</b><small>${esc(s.time)} · ${esc(s.note)}</small></div><button onclick="deleteScene('${s.id}')">Delete</button></div>`).join('')||'<p class="muted">No bookmarks yet.</p>';
- $('homeResults').innerHTML=db.videos.slice(0,5).map(videoCard).join('');
+ $('homeResults').innerHTML=db.videos.slice(0,5).map(videoCard).join('');renderMedia('images');renderMedia('gifs');
 }
 
 function unlockedCount(){return Math.min(50,Math.floor((db.quizCorrect||0)/5))}
@@ -138,63 +149,23 @@ function renderRoster(){
  }).join('');
 }
 window.saveRosterPhoto=async(key,file)=>{if(!file)return;try{db.rosterPhotos=db.rosterPhotos||{};db.rosterPhotos[key]=await dataURL(file);save()}catch(e){alert('Photo could not be saved. Try a smaller image.')}};
-
-let activeRosterKey=null;
-function rosterName(key){
- const type=key[0], index=Number(key.slice(1));
- return type==='f'?ROSTER.free[index]:ROSTER.locked[index];
-}
-function openRosterProfile(key){
- const name=rosterName(key); if(!name || (key[0]==='l' && Number(key.slice(1))>=unlockedCount())) return;
- activeRosterKey=key;
- $('detailName').textContent=name;
- $('detailMeta').textContent=(db.rosterPhotos?.[key]?'Profile picture saved':'No profile picture yet')+' · Personal library profile';
+function rosterName(key){const i=Number(key.slice(1));return key[0]==='f'?ROSTER.free[i]:ROSTER.locked[i]}
+function refreshRosterProfile(){
+ const key=activeRosterKey,name=rosterName(key);if(!name)return;
+ $('detailName').textContent=name;$('detailMeta').textContent=(db.rosterPhotos?.[key]?'Profile picture saved':'No profile picture yet')+' · Personal library profile';
  $('detailPortrait').innerHTML=db.rosterPhotos?.[key]?`<img src="${db.rosterPhotos[key]}" alt="Profile picture">`:'<div class="portrait">👤</div>';
- const matches=db.videos.filter(v=>(v.performers||'').split(',').map(x=>x.trim().toLowerCase()).includes(name.toLowerCase()));
- $('detailVideos').innerHTML=matches.length?matches.map(videoCard).join(''):'<p class="detail-empty">No videos linked to this performer yet. Add the performer name to a video entry to show it here.</p>';
- $('detailImages').innerHTML='<p class="detail-empty">No images added to this profile yet.</p>';
- $('detailGifs').innerHTML='<p class="detail-empty">No GIFs added to this profile yet.</p>';
- page('performerDetail'); window.scrollTo(0,0);
+ const matches=(db.videos||[]).filter(v=>(v.performers||'').split(',').map(x=>x.trim().toLowerCase()).includes(name.toLowerCase()));
+ $('detailVideos').innerHTML=matches.length?matches.map(videoCard).join(''):'<p class="detail-empty">No videos linked yet. Add this performer name to a video entry to show it here.</p>';
+ const linked=(type)=>(db[type]||[]).filter(x=>(x.performer||'').trim().toLowerCase()===name.toLowerCase());
+ $('detailImages').innerHTML=linked('images').map(mediaCard).join('')||'<p class="detail-empty">No images saved for this performer yet.</p>';
+ $('detailGifs').innerHTML=linked('gifs').map(mediaCard).join('')||'<p class="detail-empty">No GIFs saved for this performer yet.</p>';
 }
+function openRosterProfile(key){const name=rosterName(key);if(!name||(key[0]==='l'&&Number(key.slice(1))>=unlockedCount()))return;activeRosterKey=key;refreshRosterProfile();page('performerDetail');window.scrollTo(0,0)}
 window.openRosterProfile=openRosterProfile;
-window.chooseRosterImage=key=>{
- const name=rosterName(key); if(!name)return;
- const query=encodeURIComponent(name+' xxx hot portrait pic');
- // Open the actual Google Images results in the user's browser; user chooses and copies an image.
- const url='https://www.google.com/search?tbm=isch&q='+query;
- const win=window.open(url,'_blank');
- if(!win) location.href=url;
-};
+window.chooseRosterImage=key=>{const name=rosterName(key);if(!name)return;const url='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(name+' xxx hot portrait pic');const w=window.open(url,'_blank');if(!w)location.href=url};
 window.pasteRosterImage=async key=>{
- try{
-  if(!navigator.clipboard?.read) throw new Error('clipboard-read-unavailable');
-  const items=await navigator.clipboard.read();
-  for(const item of items){
-   const type=item.types.find(t=>t.startsWith('image/'));
-   if(type){
-    const blob=await item.getType(type);
-    const file=new File([blob],'performer-profile.'+(type.split('/')[1]||'png'),{type});
-    db.rosterPhotos=db.rosterPhotos||{};
-    db.rosterPhotos[key]=await dataURL(file);
-    save();
-    if(activeRosterKey===key)openRosterProfile(key);
-    alert('Image pasted and saved as the profile picture.');
-    return;
-   }
-  }
-  throw new Error('no-image');
- }catch(err){
-  const fallback=$('detailImageFallback');
-  fallback.onchange=async()=>{
-   const file=fallback.files?.[0]; if(!file)return;
-   try{db.rosterPhotos=db.rosterPhotos||{};db.rosterPhotos[key]=await dataURL(file);save();if(activeRosterKey===key)openRosterProfile(key);alert('Image saved as the profile picture.')}
-   catch(e){alert('Could not save this image. Try a smaller JPG or PNG.')}
-   fallback.value='';
-  };
-  fallback.click();
-  if(err.message==='clipboard-read-unavailable') alert('This browser does not allow reading image clipboard data here. Choose the image from your device in the file picker instead.');
-  else if(err.message==='no-image') alert('No image was found in the clipboard. Copy an image first, then tap Paste image again.');
- }
+ try{if(!navigator.clipboard?.read)throw new Error('clipboard-read-unavailable');const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){const blob=await item.getType(type);const file=new File([blob],'performer-profile.'+(type.split('/')[1]||'png'),{type});db.rosterPhotos=db.rosterPhotos||{};db.rosterPhotos[key]=await dataURL(file);save();if(activeRosterKey===key)refreshRosterProfile();alert('Image saved as the profile picture.');return}}throw new Error('no-image')}
+ catch(err){const fallback=$('detailImageFallback');fallback.onchange=async()=>{const f=fallback.files?.[0];if(!f)return;try{db.rosterPhotos=db.rosterPhotos||{};db.rosterPhotos[key]=await dataURL(f);save();if(activeRosterKey===key)refreshRosterProfile();alert('Image saved as the profile picture.')}catch(e){alert('Could not save this image. Try a smaller JPG or PNG.')}fallback.value=''};fallback.click();if(err.message==='clipboard-read-unavailable')alert('Clipboard image access is not supported here. Choose an image from your device instead.');else if(err.message==='no-image')alert('No image found in clipboard. Copy an image first, then tap Paste image again.')}
 };
 $('detailChooseImage').onclick=()=>{if(activeRosterKey)chooseRosterImage(activeRosterKey)};
 $('detailPasteImage').onclick=()=>{if(activeRosterKey)pasteRosterImage(activeRosterKey)};
@@ -203,6 +174,11 @@ $('backToPerformers').onclick=()=>page('performers');
 $('showFree').onclick=()=>{rosterTab='free';renderRoster();$('showFree').classList.add('primary');$('showLocked').classList.remove('primary')};
 $('showLocked').onclick=()=>{rosterTab='locked';renderRoster();$('showLocked').classList.add('primary');$('showFree').classList.remove('primary')};
 
+function mediaCard(item){return `<div class="media-item"><img src="${item.data||''}" alt="${esc(item.title||'Saved media')}"><b>${esc(item.title||'Untitled')}</b><small class="hint">${esc(item.performer||'Unassigned')}</small><button onclick="deleteMedia('${item.id}','${item.type}')">Delete</button></div>`}
+function renderMedia(type){const arr=db[type]||[];const target=$(type==='images'?'imageList':'gifList');if(target)target.innerHTML=arr.map(mediaCard).join('')||`<p class="muted">No ${type==='images'?'images':'GIFs'} saved yet.</p>`}
+async function addMedia(type){const isImage=type==='images',file=$(isImage?'imageFile':'gifFile').files[0];if(!file){alert('Choose a file first.');return}try{const item={id:id(),type,data:await dataURL(file),title:$(isImage?'imageTitle':'gifTitle').value.trim()||file.name,performer:$(isImage?'imagePerformer':'gifPerformer').value.trim()};db[type]=db[type]||[];db[type].unshift(item);$(isImage?'imageFile':'gifFile').value='';$(isImage?'imageTitle':'gifTitle').value='';$(isImage?'imagePerformer':'gifPerformer').value='';save();renderMedia(type);if(activeRosterKey)refreshRosterProfile()}catch(e){alert('Could not save this file. Try a smaller image/GIF.')}}
+$('addImage').onclick=()=>addMedia('images');$('addGif').onclick=()=>addMedia('gifs');
+window.deleteMedia=(idv,type)=>{if(!confirm('Delete this saved media item?'))return;db[type]=(db[type]||[]).filter(x=>x.id!==idv);save();renderMedia(type);if(activeRosterKey)refreshRosterProfile()};
 function clearForm(){editing=null;['vTitle','vPerformers','vStudio','vTags','vFile','vImage'].forEach(x=>$(x).value='');$('videoForm').classList.add('hidden')}
 $('addVideoBtn').onclick=()=>{$('videoForm').classList.remove('hidden');editing=null};
 $('cancelVideo').onclick=clearForm;
@@ -233,7 +209,7 @@ $('startQuiz').onclick=beginQuizRound;
 $('startMakeover').onclick=()=>{$('quizArea').classList.add('hidden');const a=$('makeoverArea');a.classList.remove('hidden');a.innerHTML='<h3>Virtual Style Makeover</h3><p class="hint">Style a fictional adult avatar with non-explicit fashion and grooming choices.</p><div style="font-size:64px;text-align:center;padding:18px">🧑‍🎤</div><label>Hairstyle</label><select id="hair"><option>Classic</option><option>Modern fade</option><option>Long waves</option><option>Curly</option></select><label>Outfit</label><select id="outfit"><option>Casual</option><option>Elegant</option><option>Sporty</option><option>Party style</option></select><label>Accessories</label><select id="accessory"><option>None</option><option>Sunglasses</option><option>Necklace</option><option>Hat</option></select><button class="primary" id="styleDone">Complete makeover (+5)</button><p id="styleResult" class="hint"></p>';a.querySelector('#styleDone').onclick=()=>{db.score+=5;save();$('styleResult').textContent='Style saved! +5 points.'}}
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-private-library-backup.json';a.click();URL.revokeObjectURL(a.href)}
 $('importBtn').onclick=async()=>{const f=$('importFile').files[0];if(!f)return alert('Choose a backup file.');try{const x=JSON.parse(await f.text());if(!Array.isArray(x.videos)||!Array.isArray(x.performers))throw Error();db=x;save();alert('Backup restored.')}catch(e){alert('Invalid backup file.')}}
-$('clearBtn').onclick=()=>{if(confirm('Permanently delete all catalog data from this browser?')){localStorage.removeItem(DBKEY);db={videos:[],performers:[],studios:[],scenes:[],score:0};save()}}
+$('clearBtn').onclick=()=>{if(confirm('Permanently delete all catalog data from this browser?')){localStorage.removeItem(DBKEY);db={videos:[],performers:[],studios:[],scenes:[],score:0,images:[],gifs:[]};save()}}
 load();renderAll();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>

@@ -3,9 +3,9 @@
   "short_name": "MY IMPORT",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#090811",
-  "theme_color": "#090811",
-  "description": "Private personal media library",
+  "background_color": "#08070d",
+  "theme_color": "#08070d",
+  "description": "Private offline-first personal media library",
   "icons": [
     {
       "src": "icon.svg",
