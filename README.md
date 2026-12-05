@@ -48,3 +48,21 @@ V7 home-screen compatibility update:
 
 
 V8 update: larger performer cards with full-image fit, a dedicated full-screen performer detail view, and per-performer Google GIF search plus Paste GIF support. Existing localStorage key mpl_catalog_v1 is unchanged.
+
+
+## Scenes category image management update
+- Scenes now includes a category grid and separate category detail view.
+- Add, rename and manage categories; each category stores its own cover and image gallery.
+- Tapping a category cover opens Google Images in the same tab with the category name plus `XXX hot`. Use the browser Back button to return.
+- Category detail controls include Add Image, Paste Image, Change Cover, Set as Cover and Delete Image.
+- Paste attempts clipboard image reading when the browser permits it, and includes a focused long-press Paste area as a fallback.
+- Category information is saved inside the existing `mpl_catalog_v1` catalog object, so the existing JSON backup/restore flow includes it.
+- Image files are limited to 900 KB each in this build to reduce local-storage quota failures.
+
+### Android clipboard limitation
+Samsung Internet and Android may copy an image URL or webpage text instead of the actual image bytes from Google Images. The app will store an available image link when one is pasted, but a remote link may later stop working. For the most reliable permanent copy, use **Add Image** to select an image file saved on the device. Clipboard access is subject to browser permissions and standalone/PWA support; no app can force Google Images to place image bytes on the clipboard.
+
+### Important
+- Export a JSON backup from the app before replacing the deployed files.
+- This ZIP is a project package, not a deployment. Upload the contents of `My-import-main` to the root of your existing GitHub repository and commit the changes.
+- Do not upload private catalog backups or personal media to the public repository.
