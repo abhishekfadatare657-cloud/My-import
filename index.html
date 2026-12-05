@@ -148,10 +148,9 @@ body.soft-motion .page{animation-duration:.08s}
  <div class="row" style="margin-top:10px"><button id="miLockNow">Lock now</button><button id="miTogglePrivate">Toggle private view</button></div>
  <p class="hint">Biometric unlock is not exposed reliably to a GitHub Pages PWA. Your Android browser may offer biometrics through its own device security, but this app cannot enumerate or guarantee it.</p>
 </div>
-<div class="panel" id="miPlayerSettings"><h3>Preferred video player</h3>
- <label for="miPlayerMode">Always use this playback method</label><select id="miPlayerMode"><option value="builtin">MY IMPORT built-in player</option><option value="android">Android share / open-with chooser</option></select>
- <p class="hint">Android chooser mode sends the selected video to compatible apps shown by Android. A website cannot list every installed app or force Android to remember a specific third-party player. If Android offers “Always”, choose it in the system dialog.</p>
- <button class="primary" id="miSavePlayer">Save player preference</button>
+<div class="panel" id="miPlayerSettings"><h3>Video playback</h3>
+ <p class="hint">Tap Play to start the video immediately inside MY IMPORT. No player chooser or share popup will appear.</p>
+ <button class="primary" id="miSavePlayer">Use instant playback</button>
 </div>
 </section>
 </main><footer>MY PRIVATE LIBRARY · Personal use · Offline-ready after installation</footer>
@@ -359,7 +358,7 @@ function miApplyPrefs(){const a=miAccentMap[miPrefs.accent]||miAccentMap.pink;do
 function miFillSettings(){const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};set('miAccent',miPrefs.accent);set('miCardSize',miPrefs.cardSize);set('miGridCols',miPrefs.gridCols);set('miMotion',miPrefs.motion);set('miPlayerMode',miPrefs.player);set('miAutoLock',String(miSecurity.autoLock));for(const [id,k] of [['miShowHero','showHero'],['miShowStats','showStats'],['miShowQuick','showQuick'],['miShowRecent','showRecent']])document.getElementById(id).checked=!!miPrefs[k];document.getElementById('miPrivateMode').checked=!!miSecurity.privateMode}
 miFillSettings();miApplyPrefs();
 document.getElementById('miSaveAppearance').onclick=()=>{miPrefs.accent=document.getElementById('miAccent').value;miPrefs.cardSize=document.getElementById('miCardSize').value;miPrefs.gridCols=document.getElementById('miGridCols').value;miPrefs.motion=document.getElementById('miMotion').value;for(const [id,k] of [['miShowHero','showHero'],['miShowStats','showStats'],['miShowQuick','showQuick'],['miShowRecent','showRecent']])miPrefs[k]=document.getElementById(id).checked;miSavePrefs();miApplyPrefs();alert('Appearance saved.')};
-document.getElementById('miSavePlayer').onclick=()=>{miPrefs.player=document.getElementById('miPlayerMode').value;miSavePrefs();alert('Preferred playback method saved.')};
+document.getElementById('miSavePlayer').onclick=()=>{miPrefs.player='builtin';miSavePrefs();alert('Instant playback is enabled.')};
 document.getElementById('miPrivateMode').onchange=e=>{miSecurity.privateMode=e.target.checked;miSaveSecurity();miApplyPrefs()};document.getElementById('miTogglePrivate').onclick=()=>{miSecurity.privateMode=!miSecurity.privateMode;miSaveSecurity();miFillSettings();miApplyPrefs()};
 async function miHashPin(pin){if(!crypto?.subtle)throw new Error('Secure PIN storage requires HTTPS.');const bytes=new TextEncoder().encode('MYIMPORT|'+pin);const digest=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('')}
 document.getElementById('miSetPin').onclick=async()=>{const p=document.getElementById('miPinNew').value,c=document.getElementById('miPinConfirm').value;if(!/^\d{4,8}$/.test(p))return alert('PIN must contain 4 to 8 digits.');if(p!==c)return alert('PINs do not match.');try{miSecurity.pinHash=await miHashPin(p);miSaveSecurity();document.getElementById('miPinNew').value='';document.getElementById('miPinConfirm').value='';alert('PIN lock enabled.')}catch(e){alert(e.message||'Could not save PIN.')}};
@@ -479,19 +478,22 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigato
   const v=db.videos.find(x=>x.id===idv);if(!v)return;
   const file=await getVideoFile(v);
   if(!file){
-   const again=confirm('Android/browser access to this file is not currently available. Select the original video again to reconnect it?');
-   if(again){await selectVideos();}return;
+   const again=confirm('Access to this phone video is unavailable. Select the original video again to reconnect it?');
+   if(again)await selectVideos();
+   return;
   }
-  // Android's native app chooser is exposed through the system share sheet where supported.
-  // A normal PWA cannot directly issue ACTION_VIEW with a content:// URI.
-  try{
-   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-    await navigator.share({files:[file],title:v.title||file.name});return;
-   }
-  }catch(e){if(e?.name==='AbortError')return;console.warn(e)}
-  const url=URL.createObjectURL(file),w=window.open(url,'_blank');
-  if(!w){const a=document.createElement('a');a.href=url;a.download='';a.click()}
-  setTimeout(()=>URL.revokeObjectURL(url),120000);
+  // Instant in-app playback: deliberately do not open Android share sheets or player choosers.
+  const player=document.getElementById('miVideoElement');
+  const shell=document.getElementById('miVideoPlayer');
+  if(!player||!shell){alert('The video player could not be opened. Refresh MY IMPORT and try again.');return;}
+  if(miObjectUrl){player.pause();player.removeAttribute('src');player.load();URL.revokeObjectURL(miObjectUrl);miObjectUrl='';}
+  miObjectUrl=URL.createObjectURL(file);
+  document.getElementById('miVideoTitle').textContent=v.title||file.name||'Playing video';
+  player.src=miObjectUrl;
+  shell.classList.add('open');
+  v.lastPlayed=Date.now();v.playCount=(v.playCount||0)+1;
+  persist();render();
+  try{await player.play();}catch(e){console.warn('Playback start was blocked by the browser',e);}
  }
  window.playVideo=playFromPhone;
  const originalDelete=window.deleteVideo;
