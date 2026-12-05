@@ -1,20 +1,23 @@
-# MY IMPORT — Design 2 Android-first redesign
+# MY IMPORT — Design 2 profile fixes
 
-This package updates the existing offline-first PWA appearance to the selected Design 2 direction: black surfaces, neon pink/purple accents, rounded cards, compact mobile header, quick access tiles, and a five-item bottom navigation.
+## Fixed
+- Performer cards now open a dedicated profile page.
+- The profile page shows linked videos and separate Images / GIFs sections.
+- Each unlocked performer card has **Choose image** and **Paste image** actions.
+- Choose image opens Google Images in the browser with the search phrase:
+  `[performer name] xxx hot portrait pic`
+- Paste image attempts to read an image copied to the clipboard and saves it as that performer's profile picture.
+- If clipboard image reading is blocked by the browser, the app opens the device image picker as a fallback.
+- Profile pictures are stored in the existing `mpl_catalog_v1` browser database.
 
-## Data preservation
-- The existing localStorage key `mpl_catalog_v1` is unchanged.
-- Existing catalog records, performer names/photos, videos, favorites, studios, bookmarks, game progress and JSON backup behavior are retained by the existing application logic.
-- The redesign changes presentation and navigation; it does not intentionally clear or migrate user data.
-
-## Install/update on GitHub Pages
-1. In the currently working app, export a JSON backup first (Settings → Export backup).
-2. Keep your existing GitHub repository. Do not delete it.
-3. Extract this ZIP. Upload the extracted files (`index.html`, `manifest.json`, `sw.js`, `icon.svg`, and `README.md`) to the root of your existing repository, replacing the same-named files.
+## Update safely
+1. Open the currently working app and use Settings → Export backup.
+2. Extract this ZIP.
+3. Upload the files inside the extracted folder to the root of your existing GitHub Pages repository, replacing the same-named files. Keep the repository and existing files.
 4. Commit the changes and wait for GitHub Pages to deploy.
-5. On Android, close the installed shortcut, reopen it, and refresh. If the old cached design remains, clear only the site cache for the GitHub Pages site, then reopen.
+5. Close and reopen the installed app. If the old version remains, refresh the site or clear only its site cache.
 
-## Important
-- This is a Progressive Web App (PWA) package for Android browser installation, not a native APK.
-- The app stores catalog information in browser storage. Export a backup before updating or clearing browser/site data.
-- Private media files should remain on your device and should not be committed to a public GitHub repository.
+## Important browser note
+Google Images opens the search results; it does not automatically download an image. Open an image, copy it, return to MY IMPORT, and tap **Paste image**. Clipboard image access depends on browser support and permission; the fallback file picker is included.
+
+This is a PWA source ZIP, not a native APK. Your catalog is stored locally in the browser. Back up first, and do not upload private videos or private backups to a public GitHub repository.
